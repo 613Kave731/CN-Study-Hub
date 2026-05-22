@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Layer: TCP vs UDP — CN Study Hub</title>
+<style>
+:root{--bg:#0f1117;--bg2:#1a1d27;--bg3:#22263a;--border:#2e3248;--text:#e8eaf6;--muted:#8892b0;--accent:#64ffda;--accent2:#7c83fd;--accent3:#f7c948;--accent4:#ff6b6b;--green:#69db7c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+a{color:var(--accent)}
+header{background:var(--bg2);border-bottom:2px solid var(--green);padding:1.5rem 2rem}
+nav{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem}
+header h1{font-size:1.8rem;color:var(--green)}
+.subtitle{color:var(--muted);margin-top:0.3rem;font-size:0.95rem}
+main{max-width:900px;margin:0 auto;padding:2rem}
+h2{color:var(--green);font-size:1.2rem;margin:2rem 0 0.8rem;padding-bottom:0.3rem;border-bottom:1px solid var(--border)}
+h3{color:var(--accent);font-size:1rem;margin:1.2rem 0 0.5rem}
+p{color:var(--muted);margin-bottom:0.8rem}
+strong{color:var(--text)}
+.concept-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1rem 0}
+.concept-box.green-left{border-left:4px solid var(--green)}
+.concept-box.purple-left{border-left:4px solid var(--accent2)}
+.concept-box.yellow-left{border-left:4px solid var(--accent3)}
+.trap-box{background:var(--bg2);border:1px solid var(--accent3);border-radius:8px;padding:1.2rem;margin:1rem 0}
+.trap-box h4{color:var(--accent3);margin-bottom:0.5rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.88rem}
+th{background:var(--bg3);color:var(--muted);text-align:left;padding:0.6rem 0.8rem;border-bottom:2px solid var(--border)}
+td{padding:0.6rem 0.8rem;border-bottom:1px solid var(--bg3);color:var(--muted)}
+td strong{color:var(--text)}
+tr:hover td{background:var(--bg3)}
+.tcp-col{color:var(--green)}
+.udp-col{color:var(--accent2)}
+.quiz-block{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1.2rem 0}
+.question{color:var(--text);font-weight:600;margin-bottom:1rem;font-size:0.97rem}
+.q-num{color:var(--accent3);font-size:0.8rem;font-weight:700;text-transform:uppercase;margin-bottom:0.4rem}
+.options{display:flex;flex-direction:column;gap:0.5rem}
+.opt{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:0.7rem 1rem;cursor:pointer;font-size:0.88rem;color:var(--muted);transition:all 0.15s}
+.opt:hover{border-color:var(--green);color:var(--text)}
+.opt.correct{background:#0d2e23;border-color:var(--green);color:var(--green);pointer-events:none}
+.opt.wrong{background:#2e0d0d;border-color:var(--accent4);color:var(--accent4);pointer-events:none}
+.opt.disabled{pointer-events:none;opacity:0.6}
+.explanation{background:var(--bg3);border-left:3px solid var(--green);padding:0.8rem 1rem;margin-top:0.8rem;font-size:0.87rem;color:var(--muted);display:none;border-radius:0 6px 6px 0}
+.explanation.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <nav>← <a href="index.html">Study Hub</a></nav>
+  <h1>🚦 Topic 4 — Transport Layer: TCP vs UDP</h1>
+  <p class="subtitle">Q23, Q25, Q29, Q30 in Jan 2025 + TCP flow control, cumulative ACK, sequence numbers</p>
+</header>
+<main>
+
+<h2>⚔️ TCP vs UDP — The Core Comparison</h2>
+
+<table>
+  <tr><th>Feature</th><th class="tcp-col">TCP</th><th class="udp-col">UDP</th></tr>
+  <tr><td>Connection</td><td>Connection-oriented (3-way handshake)</td><td>Connectionless</td></tr>
+  <tr><td>Reliability</td><td>Reliable (guarantees delivery, order)</td><td>Unreliable (best-effort)</td></tr>
+  <tr><td>Flow control</td><td>Yes (receive window)</td><td>No</td></tr>
+  <tr><td>Congestion control</td><td>Yes</td><td>No</td></tr>
+  <tr><td>Error detection</td><td>Yes (checksum)</td><td>Yes (checksum — but no correction!)</td></tr>
+  <tr><td>Header size</td><td>≥ 20 bytes</td><td>8 bytes (fixed)</td></tr>
+  <tr><td>Use cases</td><td>HTTP, SMTP (email), FTP, SSH</td><td>DNS, streaming, VoIP, gaming</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ UDP Description (Operasyon Q10)</h4>
+  <p>UDP is: <strong>Unreliable AND connectionless</strong>. Not "reliable and connectionless" — UDP has no reliability guarantees at all. The checksum only detects errors, it doesn't fix them or retransmit.</p>
+</div>
+
+<h2>📧 TCP for Email — Q25</h2>
+
+<div class="concept-box green-left">
+  <p>The question asks: "Which transport layer protocol supports electronic mail?"</p>
+  <p>Answer: <strong>TCP</strong> — email uses SMTP (Simple Mail Transfer Protocol), which runs over TCP for reliable delivery.</p>
+  <p>SMTP is the <em>application-layer</em> protocol. TCP is the <em>transport-layer</em> protocol that carries SMTP. Note: SMTP is NOT a transport layer protocol — it's application layer!</p>
+</div>
+
+<h2>🔢 TCP Sequence Numbers — Q30</h2>
+
+<div class="concept-box green-left">
+  <p>The TCP sequence number is the <strong>byte stream number of the first byte in the segment's data</strong>.</p>
+  <p>• NOT a segment ID number</p>
+  <p>• NOT a count of consecutive ACKs</p>
+  <p>• NOT an error identifier</p>
+  <p>It identifies the position of the first byte of data in the overall byte stream.</p>
+</div>
+
+<!-- SVG: TCP Sequence & ACK -->
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;margin:1rem 0">
+  <rect width="700" height="220" rx="10" fill="#1a1d27" stroke="#2e3248"/>
+  <text x="350" y="25" text-anchor="middle" fill="#69db7c" font-size="13" font-weight="700">TCP Sequence Numbers &amp; Cumulative ACK</text>
+  <!-- Sender -->
+  <line x1="80" y1="40" x2="80" y2="200" stroke="#2e3248" stroke-width="1"/>
+  <text x="80" y="36" text-anchor="middle" fill="#69db7c" font-size="11">Sender</text>
+  <!-- Receiver -->
+  <line x1="620" y1="40" x2="620" y2="200" stroke="#2e3248" stroke-width="1"/>
+  <text x="620" y="36" text-anchor="middle" fill="#7c83fd" font-size="11">Receiver</text>
+  <!-- Segment 1 -->
+  <line x1="85" y1="60" x2="615" y2="90" stroke="#64ffda" stroke-width="1.5" marker-end="url(#atcp)"/>
+  <text x="340" y="65" text-anchor="middle" fill="#64ffda" font-size="10">SEQ=0, bytes 0–499</text>
+  <!-- Segment 2 -->
+  <line x1="85" y1="90" x2="615" y2="120" stroke="#64ffda" stroke-width="1.5" marker-end="url(#atcp)"/>
+  <text x="340" y="95" text-anchor="middle" fill="#64ffda" font-size="10">SEQ=500, bytes 500–999</text>
+  <!-- ACK 1 -->
+  <line x1="615" y1="130" x2="85" y2="155" stroke="#f7c948" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#atcp2)"/>
+  <text x="340" y="137" text-anchor="middle" fill="#f7c948" font-size="10">ACK=1000 (cumulative: "I got all bytes up to 999, send from 1000")</text>
+  <!-- Labels -->
+  <text x="80" y="175" text-anchor="middle" fill="#8892b0" font-size="9">SEQ = byte stream</text>
+  <text x="80" y="187" text-anchor="middle" fill="#8892b0" font-size="9">number of 1st byte</text>
+  <text x="620" y="175" text-anchor="middle" fill="#8892b0" font-size="9">ACK = next expected</text>
+  <text x="620" y="187" text-anchor="middle" fill="#8892b0" font-size="9">byte (cumulative)</text>
+  <defs>
+    <marker id="atcp" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#64ffda"/></marker>
+    <marker id="atcp2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#f7c948"/></marker>
+  </defs>
+</svg>
+
+<h2>✅ Cumulative Acknowledgment — Q29</h2>
+
+<div class="concept-box green-left">
+  <p>Cumulative ACK means: <strong>acknowledging ALL segments up to and including a specific sequence number</strong>.</p>
+  <p>If the receiver sends ACK=1000, it means "I have received all bytes from 0 to 999, please send byte 1000 next."</p>
+  <p>It is NOT: acknowledging only the last segment, or every segment individually, or the current segment only.</p>
+</div>
+
+<h2>🛡️ UDP Checksum — Q23</h2>
+
+<div class="concept-box purple-left">
+  <p>The checksum field in a UDP segment is used to <strong>detect errors in the transmitted segment</strong>.</p>
+  <p>• It does NOT provide sequence numbers (that's TCP)</p>
+  <p>• It does NOT reorder segments (that's TCP)</p>
+  <p>• It does NOT establish connections (UDP is connectionless)</p>
+  <p>• If errors are detected, UDP <em>discards</em> the segment — it does NOT retransmit (that's TCP's job)</p>
+</div>
+
+<h2>🚰 TCP Flow Control — Receive Window (Operasyon 2 Q12)</h2>
+
+<div class="concept-box yellow-left">
+  <p>The TCP header field used for <strong>flow control</strong> is the <strong>Receive Window</strong> field.</p>
+  <p>• It tells the sender how much buffer space the receiver has available</p>
+  <p>• Prevents the sender from overwhelming the receiver</p>
+  <p>• NOT: Checksum (error detection), Sequence number (ordering), Acknowledgment number (confirmation)</p>
+</div>
+
+<table>
+  <tr><th>TCP Header Field</th><th>Purpose</th></tr>
+  <tr><td><strong>Sequence Number</strong></td><td>Byte stream number of first byte in segment's data</td></tr>
+  <tr><td><strong>Acknowledgment Number</strong></td><td>Next expected byte (cumulative ACK)</td></tr>
+  <tr><td><strong>Receive Window</strong></td><td>Flow control — receiver's available buffer space</td></tr>
+  <tr><td><strong>Checksum</strong></td><td>Error detection</td></tr>
+  <tr><td><strong>SYN/FIN/ACK flags</strong></td><td>Connection establishment/teardown</td></tr>
+</table>
+
+<h2>🤝 TCP 3-Way Handshake</h2>
+
+<svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;margin:1rem 0">
+  <rect width="600" height="180" rx="10" fill="#1a1d27" stroke="#2e3248"/>
+  <text x="300" y="22" text-anchor="middle" fill="#69db7c" font-size="12" font-weight="700">TCP 3-Way Handshake (Connection Establishment)</text>
+  <line x1="80" y1="35" x2="80" y2="170" stroke="#2e3248"/>
+  <line x1="520" y1="35" x2="520" y2="170" stroke="#2e3248"/>
+  <text x="80" y="32" text-anchor="middle" fill="#69db7c" font-size="11">CLIENT</text>
+  <text x="520" y="32" text-anchor="middle" fill="#7c83fd" font-size="11">SERVER</text>
+  <!-- SYN -->
+  <line x1="85" y1="55" x2="515" y2="80" stroke="#64ffda" stroke-width="1.5" marker-end="url(#ah1)"/>
+  <text x="300" y="58" text-anchor="middle" fill="#64ffda" font-size="10">① SYN (seq=x)</text>
+  <!-- SYN-ACK -->
+  <line x1="515" y1="95" x2="85" y2="120" stroke="#7c83fd" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#ah2)"/>
+  <text x="300" y="100" text-anchor="middle" fill="#7c83fd" font-size="10">② SYN-ACK (seq=y, ack=x+1)</text>
+  <!-- ACK -->
+  <line x1="85" y1="132" x2="515" y2="155" stroke="#64ffda" stroke-width="1.5" marker-end="url(#ah1)"/>
+  <text x="300" y="136" text-anchor="middle" fill="#64ffda" font-size="10">③ ACK (ack=y+1) — connection established!</text>
+  <defs>
+    <marker id="ah1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#64ffda"/></marker>
+    <marker id="ah2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#7c83fd"/></marker>
+  </defs>
+</svg>
+
+<h2 style="color:var(--green)">🧪 MCQ Drill — Topic 4 (8 Questions)</h2>
+
+<div class="quiz-block">
+  <div class="q-num">Q1 — Jan 2025 Q23</div>
+  <p class="question">What is the function of the checksum field in a UDP segment?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q1')">A) To detect errors in the transmitted segment</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">B) To provide sequence numbers for segments</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">C) To ensure proper reordering of segments</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">D) To establish a connection between sender and receiver</div>
+  </div>
+  <div class="explanation" id="exp-q1">✅ <strong>A is correct.</strong> UDP checksum detects bit errors. It does NOT fix errors or retransmit — UDP just discards the corrupt segment. B, C, D are TCP responsibilities. UDP is connectionless (D is wrong).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q2 — Jan 2025 Q25</div>
+  <p class="question">Which of the following transport layer protocols is used to support electronic mail?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q2')">A) SMTP</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">B) UDP</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">C) IP</div>
+    <div class="opt correct" onclick="answer(this,'correct','q2')">D) TCP</div>
+  </div>
+  <div class="explanation" id="exp-q2">✅ <strong>D — TCP.</strong> SMTP is the application-layer protocol for email — but the question asks for the TRANSPORT layer. SMTP runs over TCP for reliable delivery. IP is the network layer. UDP is not used for email (email requires reliability).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q3 — Jan 2025 Q29</div>
+  <p class="question">What does the term "cumulative acknowledgment" refer to in TCP?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q3')">A) Acknowledging the last segment received</div>
+    <div class="opt correct" onclick="answer(this,'correct','q3')">B) Acknowledging all segments up to and including a specific sequence number</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">C) Acknowledging the current segment and discarding the rest</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">D) Acknowledging every individual segment separately</div>
+  </div>
+  <div class="explanation" id="exp-q3">✅ <strong>B is correct.</strong> Cumulative ACK confirms receipt of ALL bytes up to a certain number. ACK=500 means "I received everything through byte 499, send me byte 500 next." Option D describes selective acknowledgment (SACK), which is an extension.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q4 — Jan 2025 Q30</div>
+  <p class="question">What is the TCP sequence number?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q4')">A) A value that identifies an error</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">B) Number of consecutive ACKs</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">C) A segment's ID</div>
+    <div class="opt correct" onclick="answer(this,'correct','q4')">D) Byte stream number of the first byte in the segment's data</div>
+  </div>
+  <div class="explanation" id="exp-q4">✅ <strong>D is correct.</strong> TCP's sequence number is the position (byte offset) of the first byte of this segment in the overall byte stream. NOT a segment counter or error indicator.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q5 — Operasyon (UDP description)</div>
+  <p class="question">Which of the following best describes UDP?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q5')">A) Unreliable and connection-oriented</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">B) Reliable and connection-oriented</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">C) Reliable and connectionless</div>
+    <div class="opt correct" onclick="answer(this,'correct','q5')">D) Unreliable and connectionless</div>
+  </div>
+  <div class="explanation" id="exp-q5">✅ <strong>D — Unreliable AND connectionless.</strong> UDP provides no delivery guarantee and no connection setup. TCP is reliable and connection-oriented. There is no "reliable + connectionless" standard protocol at this level.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q6 — TCP Flow Control</div>
+  <p class="question">Which field in a TCP header is used for flow control?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q6')">A) Receive window</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">B) Acknowledgment number</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">C) Checksum</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">D) Sequence number</div>
+  </div>
+  <div class="explanation" id="exp-q6">✅ <strong>A — Receive Window.</strong> The receiver advertises its available buffer space in the Receive Window field, telling the sender how much data it can accept. This prevents buffer overflow at the receiver (flow control).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q7 — Challenging: TCP vs UDP use cases</div>
+  <p class="question">A real-time video streaming application prefers low latency over guaranteed delivery. Which protocol should it use at the transport layer, and why?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q7')">A) TCP — because it provides ordered delivery which is needed for video frames</div>
+    <div class="opt correct" onclick="answer(this,'correct','q7')">B) UDP — because retransmissions in TCP would cause unacceptable delays</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">C) TCP — because its flow control prevents network congestion</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">D) UDP — because it has a larger header allowing more data per packet</div>
+  </div>
+  <div class="explanation" id="exp-q7">✅ <strong>B is correct.</strong> Real-time streaming uses UDP because TCP retransmission causes delay spikes (jitter) which are worse than a dropped frame. UDP has a smaller header (8 bytes vs ≥20 bytes for TCP) — option D is backwards!</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q8 — The TCP Handshake Steps</div>
+  <p class="question">In TCP's 3-way handshake, what is the correct sequence of messages?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q8')">A) SYN → ACK → SYN-ACK</div>
+    <div class="opt correct" onclick="answer(this,'correct','q8')">B) SYN → SYN-ACK → ACK</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">C) SYN-ACK → SYN → ACK</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">D) ACK → SYN → SYN-ACK</div>
+  </div>
+  <div class="explanation" id="exp-q8">✅ <strong>B — SYN → SYN-ACK → ACK.</strong> Client sends SYN. Server responds with SYN-ACK. Client confirms with ACK. Then data transfer begins. This is TCP being "connection-oriented" — data cannot flow until all 3 steps complete.</div>
+</div>
+
+</main>
+<script>
+function answer(el,type,qid){
+  const block=el.closest('.quiz-block');
+  block.querySelectorAll('.opt').forEach(o=>{o.style.pointerEvents='none';if(o!==el)o.classList.add('disabled')});
+  if(type==='correct')el.classList.add('correct');
+  else{el.classList.add('wrong');block.querySelector('.correct').classList.add('correct')}
+  const exp=document.getElementById('exp-'+qid);
+  if(exp)exp.classList.add('show');
+}
+</script>
+</body>
+</html>

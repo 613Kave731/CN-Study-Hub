@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTP / REST / Sockets — CN Study Hub</title>
+<style>
+:root{--bg:#0f1117;--bg2:#1a1d27;--bg3:#22263a;--border:#2e3248;--text:#e8eaf6;--muted:#8892b0;--accent:#64ffda;--accent2:#7c83fd;--accent3:#f7c948;--accent4:#ff6b6b;--green:#69db7c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+a{color:var(--accent)}
+header{background:var(--bg2);border-bottom:2px solid var(--accent2);padding:1.5rem 2rem}
+nav{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem}
+header h1{font-size:1.8rem;color:var(--accent2)}
+.subtitle{color:var(--muted);margin-top:0.3rem;font-size:0.95rem}
+main{max-width:900px;margin:0 auto;padding:2rem}
+h2{color:var(--accent2);font-size:1.2rem;margin:2rem 0 0.8rem;padding-bottom:0.3rem;border-bottom:1px solid var(--border)}
+h3{color:var(--accent);font-size:1rem;margin:1.2rem 0 0.5rem}
+p{color:var(--muted);margin-bottom:0.8rem}
+strong{color:var(--text)}
+.concept-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1rem 0}
+.concept-box.green-left{border-left:4px solid var(--green)}
+.concept-box.yellow-left{border-left:4px solid var(--accent3)}
+.trap-box{background:var(--bg2);border:1px solid var(--accent3);border-radius:8px;padding:1.2rem;margin:1rem 0}
+.trap-box h4{color:var(--accent3);margin-bottom:0.5rem}
+
+/* HTTP Methods Table */
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.88rem}
+th{background:var(--bg3);color:var(--muted);text-align:left;padding:0.6rem 0.8rem;border-bottom:2px solid var(--border)}
+td{padding:0.6rem 0.8rem;border-bottom:1px solid var(--bg3);color:var(--muted)}
+td strong{color:var(--text)}
+tr:hover td{background:var(--bg3)}
+.method-get{color:#69db7c;font-weight:700}
+.method-post{color:#7c83fd;font-weight:700}
+.method-put{color:#f7c948;font-weight:700}
+.method-del{color:#ff6b6b;font-weight:700}
+
+/* Code blocks */
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:0.8rem 0}
+code{font-family:'Courier New',monospace;font-size:0.87rem;color:var(--text)}
+.kw{color:var(--accent2)}
+.str{color:var(--accent3)}
+.cm{color:var(--muted);font-style:italic}
+
+/* Quiz */
+.quiz-block{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1.2rem 0}
+.question{color:var(--text);font-weight:600;margin-bottom:1rem;font-size:0.97rem}
+.q-num{color:var(--accent3);font-size:0.8rem;font-weight:700;text-transform:uppercase;margin-bottom:0.4rem}
+.options{display:flex;flex-direction:column;gap:0.5rem}
+.opt{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:0.7rem 1rem;cursor:pointer;font-size:0.88rem;color:var(--muted);transition:all 0.15s;white-space:pre-wrap;font-family:'Segoe UI',sans-serif}
+.opt:hover{border-color:var(--accent2);color:var(--text)}
+.opt.correct{background:#0d2e23;border-color:var(--green);color:var(--green);pointer-events:none}
+.opt.wrong{background:#2e0d0d;border-color:var(--accent4);color:var(--accent4);pointer-events:none}
+.opt.disabled{pointer-events:none;opacity:0.6}
+.explanation{background:var(--bg3);border-left:3px solid var(--green);padding:0.8rem 1rem;margin-top:0.8rem;font-size:0.87rem;color:var(--muted);display:none;border-radius:0 6px 6px 0}
+.explanation.show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <nav>← <a href="index.html">Study Hub</a></nav>
+  <h1>🌐 Topic 2 — HTTP / REST / Sockets</h1>
+  <p class="subtitle">7 exam questions in Jan 2025! Q1, Q5, Q7, Q14, Q18, Q22, Q27 + Operasyon questions</p>
+</header>
+
+<main>
+
+<h2>📋 HTTP Methods — CRUD Mapping (4 Questions in the Exam!)</h2>
+
+<div class="concept-box green-left">
+  <p>The exam tested HTTP methods 4 times. Memorise this mapping cold:</p>
+</div>
+
+<table>
+  <tr><th>Operation</th><th>HTTP Method</th><th>RESTful use</th><th>Exam question</th></tr>
+  <tr><td>Create</td><td><span class="method-post">POST</span></td><td>Create a new resource</td><td>Q18 ✅</td></tr>
+  <tr><td>Read</td><td><span class="method-get">GET</span></td><td>Retrieve a resource</td><td>Q5 ✅</td></tr>
+  <tr><td>Update</td><td><span class="method-put">PUT</span></td><td>Update an existing resource</td><td>Q14 ✅</td></tr>
+  <tr><td>Delete</td><td><span class="method-del">DELETE</span></td><td>Remove a resource</td><td>Q7 ✅</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ Memory Rule — CRUD = POST / GET / PUT / DELETE</h4>
+  <p>Say it aloud: "<strong>Please</strong> (POST) <strong>Get</strong> (GET) <strong>Pizza</strong> (PUT) <strong>Delivered</strong> (DELETE)"</p>
+  <p style="margin-top:0.5rem">The exam will try to swap POST and PUT. Remember: <strong>POST = CREATE (new thing)</strong>, <strong>PUT = UPDATE (existing thing)</strong>.</p>
+</div>
+
+<h2>📨 HTTP Request Format — Q22 Anatomy</h2>
+
+<div class="concept-box green-left">
+  <p>HTTP/1.1 request format: <strong>[METHOD] [path] [version]\r\n</strong> then headers, then blank line, then body.</p>
+</div>
+
+<pre><code><span class="cm"># Correct DELETE request to www.market.com:8080/products/pizza</span>
+<span class="kw">DELETE</span> /products/pizza <span class="kw">HTTP/1.1</span> \r\n
+<span class="kw">Host:</span> <span class="str">www.market.com:8080</span> \r\n
+\r\n
+<span class="cm"># (no body needed for DELETE)</span>
+
+<span class="cm"># Correct POST to create — body required</span>
+<span class="kw">POST</span> /products <span class="kw">HTTP/1.1</span> \r\n
+<span class="kw">Host:</span> <span class="str">www.market.com:8080</span> \r\n
+<span class="kw">Content-Type:</span> <span class="str">application/json</span> \r\n
+\r\n
+{"pizza": 1, "water": 6}</code></pre>
+
+<div class="trap-box">
+  <h4>⚠️ HTTP Format Traps</h4>
+  <p>• The method (<code>DELETE</code>) comes BEFORE the path, then the HTTP version. Never reversed.</p>
+  <p>• <strong>Host header is mandatory</strong> in HTTP/1.1 — it includes the port if non-standard (e.g., :8080)</p>
+  <p>• The blank <code>\r\n</code> line MUST appear between headers and body (or as the end of headers)</p>
+  <p>• <code>Content-Type: food/pizza</code> is FAKE — a distractor used in Q22 option B</p>
+  <p>• <code>REMOVE</code> is NOT an HTTP method — only DELETE. This was Q22 option A distractor!</p>
+</div>
+
+<h2>🔌 Socket Programming — Q1 & Q27</h2>
+
+<table>
+  <tr><th>Method</th><th>Purpose</th><th>Signature</th><th>Exam Q</th></tr>
+  <tr><td><strong>socket.sendto()</strong></td><td>Send data to a given address (UDP)</td><td><code>socket.sendto(data, address)</code></td><td>Q1 ✅</td></tr>
+  <tr><td><strong>socket.accept()</strong></td><td>Server accepts a client connection (TCP)</td><td><code>conn, addr = socket.accept()</code></td><td>Q27 ✅</td></tr>
+  <tr><td><strong>socket.bind()</strong></td><td>Bind socket to address/port</td><td><code>socket.bind((host, port))</code></td><td>—</td></tr>
+  <tr><td><strong>socket.listen()</strong></td><td>Enable server to accept connections</td><td><code>socket.listen(backlog)</code></td><td>—</td></tr>
+  <tr><td><strong>socket.connect()</strong></td><td>Client connects to server (TCP)</td><td><code>socket.connect((host, port))</code></td><td>—</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ Argument Order Trap — Q1</h4>
+  <p>The correct call is <code>socket.sendto(<strong>data, address</strong>)</code> — data FIRST, address SECOND.</p>
+  <p>The exam offered <code>socket.sendto(address, data)</code> as a distractor — that is wrong!</p>
+  <p>Also: <code>socket.address()</code> and <code>socket.data</code> don't exist — easy elimination.</p>
+</div>
+
+<h2>🌐 Application Layer Architecture</h2>
+
+<table>
+  <tr><th>Architecture</th><th>Key characteristic</th><th>Example</th></tr>
+  <tr><td><strong>Client-Server</strong></td><td>Server has permanent IP, provides resources to clients. Clients do NOT communicate directly with each other.</td><td>Web servers, email</td></tr>
+  <tr><td><strong>Peer-to-Peer (P2P)</strong></td><td>Every peer has BOTH client AND server roles simultaneously. No permanent server.</td><td>BitTorrent, Skype</td></tr>
+</table>
+
+<div class="concept-box yellow-left">
+  <h3>Cookies (Operasyon 2, Q2)</h3>
+  <p>• Websites and client browsers use cookies to <strong>maintain state between transactions</strong></p>
+  <p>• Cookies are NOT used to reduce response time (that's caching/CDN)</p>
+  <p>• Cookies are NOT the same as proxy/cache (which satisfies requests without origin server)</p>
+  <p>• A <strong>web cache / proxy</strong> satisfies client requests without involving the origin server</p>
+</div>
+
+<!-- SVG: HTTP Request/Response -->
+<svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;margin:1rem 0">
+  <rect width="700" height="180" rx="10" fill="#1a1d27" stroke="#2e3248"/>
+  <!-- Client -->
+  <rect x="20" y="40" width="120" height="50" rx="6" fill="#22263a" stroke="#7c83fd"/>
+  <text x="80" y="70" text-anchor="middle" fill="#7c83fd" font-size="13" font-weight="700">CLIENT</text>
+  <!-- Server -->
+  <rect x="560" y="40" width="120" height="50" rx="6" fill="#22263a" stroke="#64ffda"/>
+  <text x="620" y="70" text-anchor="middle" fill="#64ffda" font-size="13" font-weight="700">SERVER</text>
+  <!-- Request arrow -->
+  <line x1="145" y1="58" x2="555" y2="58" stroke="#f7c948" stroke-width="1.5" marker-end="url(#arr2)"/>
+  <text x="350" y="50" text-anchor="middle" fill="#f7c948" font-size="11">→ HTTP Request: DELETE /products/pizza HTTP/1.1</text>
+  <!-- Response arrow -->
+  <line x1="555" y1="78" x2="145" y2="78" stroke="#69db7c" stroke-width="1.5" marker-end="url(#arr3)"/>
+  <text x="350" y="98" text-anchor="middle" fill="#69db7c" font-size="11">← HTTP Response: 200 OK / 404 Not Found / 201 Created</text>
+  <!-- Labels -->
+  <text x="350" y="130" text-anchor="middle" fill="#8892b0" font-size="10">TCP connection on port 80 (HTTP) or 8080 (custom) or 443 (HTTPS)</text>
+  <text x="350" y="148" text-anchor="middle" fill="#8892b0" font-size="10">Request = METHOD + path + version + headers + blank line + (optional body)</text>
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f7c948"/></marker>
+    <marker id="arr3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#69db7c"/></marker>
+  </defs>
+</svg>
+
+<h2 class="quiz-section">🧪 MCQ Drill — Topic 2 (10 Questions)</h2>
+
+<div class="quiz-block">
+  <div class="q-num">Q1 — Jan 2025 Q1</div>
+  <p class="question">Which method of the socket module allows you to send data to a given address?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q1')">A) socket.address()</div>
+    <div class="opt correct" onclick="answer(this,'correct','q1')">B) socket.sendto(data, address)</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">C) socket.sendto(address, data)</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">D) socket.data</div>
+  </div>
+  <div class="explanation" id="exp-q1">✅ <strong>B is correct.</strong> The correct order is sendto(<strong>data</strong>, <strong>address</strong>). Option C swaps the arguments — a classic trap. Options A and D are made-up methods.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q2 — Jan 2025 Q5</div>
+  <p class="question">Which HTTP method should be used to GET resources using a RESTful web service?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q2')">A) PUT</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">B) POST</div>
+    <div class="opt correct" onclick="answer(this,'correct','q2')">C) GET</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">D) DELETE</div>
+  </div>
+  <div class="explanation" id="exp-q2">✅ <strong>C is correct.</strong> GET = Read/Retrieve. Remember CRUD → POST/GET/PUT/DELETE.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q3 — Jan 2025 Q7</div>
+  <p class="question">Which HTTP method should be used to DELETE resources using a RESTful web service?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q3')">A) DELETE</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">B) GET</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">C) POST</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">D) PUT</div>
+  </div>
+  <div class="explanation" id="exp-q3">✅ <strong>A is correct.</strong> DELETE removes a resource. Never use POST or GET for deletion.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q4 — Jan 2025 Q14</div>
+  <p class="question">Which HTTP method should be used to UPDATE resources using a RESTful web service?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q4')">A) GET</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">B) POST</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">C) DELETE</div>
+    <div class="opt correct" onclick="answer(this,'correct','q4')">D) PUT</div>
+  </div>
+  <div class="explanation" id="exp-q4">✅ <strong>D is correct.</strong> PUT = Update an existing resource. POST = Create a NEW resource. This POST vs PUT distinction is the most common mistake!</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q5 — Jan 2025 Q18</div>
+  <p class="question">Which HTTP method should be used to CREATE resources using a RESTful web service?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q5')">A) POST</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">B) DELETE</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">C) HEAD</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">D) GET</div>
+  </div>
+  <div class="explanation" id="exp-q5">✅ <strong>A is correct.</strong> POST creates a new resource. HEAD is similar to GET but returns only headers (no body) — not for creation.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q6 — Jan 2025 Q22 (HTTP Format)</div>
+  <p class="question">A client wants to DELETE the product "pizza" from www.market.com over port 8080. Which HTTP/1.1 request is correct?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q6')">A) REMOVE HTTP/1.1 \r\n  Host: www.market.com:8080 \r\n  \r\n  /products/pizza</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">B) DELETE /products/pizza HTTP/1.1 \r\n  Content-Type: food/pizza \r\n  \r\n</div>
+    <div class="opt correct" onclick="answer(this,'correct','q6')">C) DELETE /products/pizza HTTP/1.1 \r\n  Host: www.market.com:8080 \r\n  \r\n</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">D) POST /products/pizza HTTP/1.1 \r\n  Host: www.market.com:8080 \r\n  \r\n  {"delete": "pizza"}</div>
+  </div>
+  <div class="explanation" id="exp-q6">✅ <strong>C is correct.</strong> A = "REMOVE" is not a real HTTP method. B = "food/pizza" is a fake Content-Type. C = correct format: METHOD PATH VERSION, then Host header, then blank line. D = using POST with a body to delete is wrong — use DELETE.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q7 — Jan 2025 Q27</div>
+  <p class="question">Which method of the socket module allows a server socket to accept requests from a client socket from another host?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q7')">A) socket.accept()</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">B) accept.socket()</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">C) socket.sendto(address)</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">D) socket.acceptsocket</div>
+  </div>
+  <div class="explanation" id="exp-q7">✅ <strong>A is correct.</strong> socket.accept() is the standard Python socket call for a server to accept an incoming TCP connection. B, C, D are not real methods.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q8 — Jan 2025 Q21</div>
+  <p class="question">What is true when talking about peer-to-peer (P2P)?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q8')">A) Computers do not communicate directly with each other</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">B) It is often used in data centers, for scaling</div>
+    <div class="opt correct" onclick="answer(this,'correct','q8')">C) Computers have both the client and server roles at the same time</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">D) One computer has a permanent IP address, while others have dynamic IPs</div>
+  </div>
+  <div class="explanation" id="exp-q8">✅ <strong>C is correct.</strong> In P2P, each peer is simultaneously a client (requests resources) AND a server (provides resources). Option D describes the Client-Server model. Option A contradicts P2P — peers DO communicate directly.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q9 — Operasyon 2 (Python HTTP POST)</div>
+  <p class="question">Send an HTTP request to /products to create pizza and water in a shopping list. Which Python code is correct?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q9')">A) Uses requests.post(pathname, ...) — missing full URL construction</div>
+    <div class="opt correct" onclick="answer(this,'correct','q9')">B) url = '%s%s%s' % (protocol, hostname, pathname); r = requests.post(url, data=body, headers=headers)</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">C) Uses PUT to /products/pizza — wrong method and wrong path for creating</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">D) Uses requests.update() — not a real requests method</div>
+  </div>
+  <div class="explanation" id="exp-q9">✅ <strong>B is correct.</strong> To create, use POST. The URL must be fully constructed (protocol + hostname + pathname). The path should be /products (collection endpoint for creation), not /products/pizza. requests.update() does not exist.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q10 — Cookies (Operasyon 2)</div>
+  <p class="question">What is true about cookies?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q10')">A) Cookies cannot be used to store shopping cart information</div>
+    <div class="opt" onclick="answer(this,'wrong','q10')">B) Cookies reduce response time for client requests</div>
+    <div class="opt correct" onclick="answer(this,'correct','q10')">C) Websites and client browsers use cookies to maintain some state between transactions</div>
+    <div class="opt" onclick="answer(this,'wrong','q10')">D) Cookies are used to satisfy client requests without involving the origin server</div>
+  </div>
+  <div class="explanation" id="exp-q10">✅ <strong>C is correct.</strong> Cookies maintain state across stateless HTTP transactions (login sessions, shopping carts, preferences). D describes a web proxy/cache, not cookies. B is wrong — caching reduces response time, not cookies. A is wrong — cookies CAN store cart info.</div>
+</div>
+
+</main>
+<script>
+function answer(el,type,qid){
+  const block=el.closest('.quiz-block');
+  block.querySelectorAll('.opt').forEach(o=>{o.style.pointerEvents='none';if(o!==el)o.classList.add('disabled')});
+  if(type==='correct')el.classList.add('correct');
+  else{el.classList.add('wrong');block.querySelector('.correct').classList.add('correct')}
+  const exp=document.getElementById('exp-'+qid);
+  if(exp)exp.classList.add('show');
+}
+</script>
+</body>
+</html>

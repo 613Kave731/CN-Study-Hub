@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Layer: IP, NAT, DHCP — CN Study Hub</title>
+<style>
+:root{--bg:#0f1117;--bg2:#1a1d27;--bg3:#22263a;--border:#2e3248;--text:#e8eaf6;--muted:#8892b0;--accent:#64ffda;--accent2:#7c83fd;--accent3:#f7c948;--accent4:#ff6b6b;--green:#69db7c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+a{color:var(--accent)}
+header{background:var(--bg2);border-bottom:2px solid var(--accent3);padding:1.5rem 2rem}
+nav{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem}
+header h1{font-size:1.8rem;color:var(--accent3)}
+.subtitle{color:var(--muted);margin-top:0.3rem;font-size:0.95rem}
+main{max-width:900px;margin:0 auto;padding:2rem}
+h2{color:var(--accent3);font-size:1.2rem;margin:2rem 0 0.8rem;padding-bottom:0.3rem;border-bottom:1px solid var(--border)}
+h3{color:var(--accent);font-size:1rem;margin:1.2rem 0 0.5rem}
+p{color:var(--muted);margin-bottom:0.8rem}
+strong{color:var(--text)}
+.concept-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1rem 0}
+.concept-box.accent-left{border-left:4px solid var(--accent)}
+.concept-box.yellow-left{border-left:4px solid var(--accent3)}
+.concept-box.red-left{border-left:4px solid var(--accent4)}
+.trap-box{background:var(--bg2);border:1px solid var(--accent3);border-radius:8px;padding:1.2rem;margin:1rem 0}
+.trap-box h4{color:var(--accent3);margin-bottom:0.5rem}
+.missed-box{background:#1a1010;border:1px solid var(--accent4);border-radius:8px;padding:1.2rem;margin:1rem 0}
+.missed-box h4{color:var(--accent4);margin-bottom:0.5rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.88rem}
+th{background:var(--bg3);color:var(--muted);text-align:left;padding:0.6rem 0.8rem;border-bottom:2px solid var(--border)}
+td{padding:0.6rem 0.8rem;border-bottom:1px solid var(--bg3);color:var(--muted)}
+td strong{color:var(--text)}
+tr:hover td{background:var(--bg3)}
+pre{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;margin:0.8rem 0}
+code{font-family:'Courier New',monospace;font-size:0.87rem;color:var(--text)}
+.kw{color:var(--accent2)}
+.quiz-block{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1.2rem 0}
+.question{color:var(--text);font-weight:600;margin-bottom:1rem;font-size:0.97rem}
+.q-num{color:var(--accent3);font-size:0.8rem;font-weight:700;text-transform:uppercase;margin-bottom:0.4rem}
+.options{display:flex;flex-direction:column;gap:0.5rem}
+.opt{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:0.7rem 1rem;cursor:pointer;font-size:0.88rem;color:var(--muted);transition:all 0.15s}
+.opt:hover{border-color:var(--accent3);color:var(--text)}
+.opt.correct{background:#0d2e23;border-color:var(--green);color:var(--green);pointer-events:none}
+.opt.wrong{background:#2e0d0d;border-color:var(--accent4);color:var(--accent4);pointer-events:none}
+.opt.disabled{pointer-events:none;opacity:0.6}
+.explanation{background:var(--bg3);border-left:3px solid var(--green);padding:0.8rem 1rem;margin-top:0.8rem;font-size:0.87rem;color:var(--muted);display:none;border-radius:0 6px 6px 0}
+.explanation.show{display:block}
+.calc-box{background:var(--bg3);border:1px solid var(--accent);border-radius:8px;padding:1.2rem;margin:1rem 0;font-family:'Courier New',monospace;font-size:0.88rem}
+.calc-box .step{color:var(--muted);margin:0.3rem 0}
+.calc-box .step strong{color:var(--accent)}
+.calc-box .result{color:var(--accent);font-weight:700;margin-top:0.6rem;font-size:1rem}
+</style>
+</head>
+<body>
+<header>
+  <nav>← <a href="index.html">Study Hub</a></nav>
+  <h1>🌍 Topic 3 — Network Layer: IP, NAT, DHCP</h1>
+  <p class="subtitle">Q2, Q9, Q17(missed!), Q19, Q24, Q26, Q28(missed!) + IPv4 classes, subnetting, IPv6</p>
+</header>
+
+<main>
+
+<div class="missed-box">
+  <h4>❌ You missed 2 marks here in January 2025 — Fix these first!</h4>
+  <p><strong>Q17:</strong> "connects computers in same or different cities" = <strong>MAN</strong>, NOT WAN. You chose WAN.</p>
+  <p><strong>Q28:</strong> "amount of data that can be transmitted in fixed time" = <strong>Bandwidth</strong>. "Rate at which bits are being sent" = Throughput. You confused them.</p>
+</div>
+
+<h2>🏙️ LAN / MAN / WAN — The Missed Question (Q17)</h2>
+
+<table>
+  <tr><th>Network Type</th><th>Full Name</th><th>Scale</th><th>Example</th></tr>
+  <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Single building or campus</td><td>Office network, home WiFi</td></tr>
+  <tr><td><strong style="color:var(--accent3)">MAN ← Q17!</strong></td><td>Metropolitan Area Network</td><td>Same or different <strong>cities</strong></td><td>City-wide cable TV network</td></tr>
+  <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Countries / global scale</td><td>The Internet itself</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ The MAN Trap</h4>
+  <p>When the exam says <strong>"same or different cities"</strong> — the answer is always <strong>MAN</strong>. WAN spans countries/continents. LAN is one building. The word "metropolitan" = city. Don't let "Wide Area" sound like cities.</p>
+</div>
+
+<h2>⚡ Bandwidth vs Throughput — The Other Missed Question (Q28)</h2>
+
+<div class="concept-box accent-left">
+  <p><strong>Bandwidth</strong> = the <em>capacity</em> of a link — the maximum amount of data that CAN be transmitted in a fixed time period. Think of it as the pipe's diameter.</p>
+  <p style="margin-top:0.6rem"><strong>Throughput</strong> = the <em>actual rate</em> at which bits are being successfully delivered. Think of it as how much water actually flows through the pipe right now.</p>
+</div>
+
+<table>
+  <tr><th>Term</th><th>Definition</th><th>Analogy</th></tr>
+  <tr><td><strong>Bandwidth</strong></td><td>Amount of data that CAN be transmitted in a fixed time (capacity)</td><td>Pipe diameter</td></tr>
+  <tr><td><strong>Throughput</strong></td><td>Rate (bits/time unit) at which bits ARE being sent from sender to receiver</td><td>Actual water flow rate</td></tr>
+  <tr><td><strong>Latency</strong></td><td>Time between start and completion of an event (delay)</td><td>Time for water to travel the pipe</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ The Bandwidth/Throughput Confusion (Q28)</h4>
+  <p>The exam option "rate (bits/time unit) at which bits are being <strong>sent</strong>" = <strong>Throughput</strong> (what you chose — wrong).</p>
+  <p>The correct answer "amount of data that can be <strong>transmitted</strong> in a fixed amount of time" = <strong>Bandwidth</strong> (capacity).</p>
+  <p>Key word: "CAN be transmitted" = capacity = Bandwidth. "ARE being sent" = actual = Throughput.</p>
+</div>
+
+<h2>📦 Packet Delay Calculation — Q19 Step-by-Step</h2>
+
+<div class="concept-box accent-left">
+  <p>Total delay = <strong>Transmission Delay (d_trans)</strong> + <strong>Propagation Delay (d_prop)</strong></p>
+  <p><code>d_trans = L / R</code> where L = packet size (bits), R = link rate (bits/sec)</p>
+  <p><code>d_prop = distance / propagation_speed</code></p>
+</div>
+
+<div class="calc-box">
+  <p><strong>Q19 from Jan 2025:</strong> Packet = 20 bits. R1 takes 10 sec/bit (link rate = 1/10 = 0.1 bit/sec). Link L1 = 20m, propagation speed = 10 m/sec.</p>
+  <div class="step">Step 1: d_trans = L × service_time = 20 bits × 10 sec/bit = <strong>200 sec</strong></div>
+  <div class="step">Step 2: d_prop = distance / speed = 20m / 10 m/sec = <strong>2 sec</strong></div>
+  <div class="step">Step 3: Total = d_trans + d_prop = 200 + 2 = <strong style="color:var(--accent3)">202 sec</strong></div>
+  <div class="result">→ Answer: 202 (option D) ✅</div>
+</div>
+
+<h2>🔄 NAT — Network Address Translation (Q2)</h2>
+
+<div class="concept-box accent-left">
+  <p><strong>Primary goal of NAT:</strong> Allow <strong>multiple devices to share a single public IP address</strong>.</p>
+  <p>• Private IPs (10.x.x.x, 192.168.x.x) are used inside the home network</p>
+  <p>• The NAT router translates private IP + port → single public IP + unique port</p>
+  <p>• NAT does NOT encrypt, does NOT assign MAC addresses, does NOT optimize routing algorithms</p>
+</div>
+
+<!-- SVG: NAT diagram -->
+<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;margin:1rem 0">
+  <rect width="700" height="200" rx="10" fill="#1a1d27" stroke="#2e3248"/>
+  <!-- Private side -->
+  <rect x="15" y="20" width="200" height="165" rx="6" fill="#22263a" stroke="#7c83fd" stroke-dasharray="4"/>
+  <text x="115" y="40" text-anchor="middle" fill="#7c83fd" font-size="11" font-weight="700">Private Network</text>
+  <rect x="25" y="55" width="80" height="25" rx="4" fill="#2e3248" stroke="#7c83fd"/>
+  <text x="65" y="72" text-anchor="middle" fill="#e8eaf6" font-size="10">10.0.0.1</text>
+  <rect x="25" y="90" width="80" height="25" rx="4" fill="#2e3248" stroke="#7c83fd"/>
+  <text x="65" y="107" text-anchor="middle" fill="#e8eaf6" font-size="10">10.0.0.2</text>
+  <rect x="25" y="125" width="80" height="25" rx="4" fill="#2e3248" stroke="#7c83fd"/>
+  <text x="65" y="142" text-anchor="middle" fill="#e8eaf6" font-size="10">10.0.0.3</text>
+  <!-- NAT Router -->
+  <rect x="265" y="70" width="130" height="70" rx="8" fill="#0d2e23" stroke="#64ffda" stroke-width="2"/>
+  <text x="330" y="93" text-anchor="middle" fill="#64ffda" font-size="11" font-weight="700">NAT ROUTER</text>
+  <text x="330" y="110" text-anchor="middle" fill="#8892b0" font-size="9">Translation Table</text>
+  <text x="330" y="128" text-anchor="middle" fill="#f7c948" font-size="9">138.76.29.7 (public IP)</text>
+  <!-- Internet -->
+  <rect x="450" y="70" width="230" height="70" rx="6" fill="#22263a" stroke="#64ffda"/>
+  <text x="565" y="100" text-anchor="middle" fill="#64ffda" font-size="12" font-weight="700">🌐 INTERNET</text>
+  <text x="565" y="118" text-anchor="middle" fill="#8892b0" font-size="10">Sees only: 138.76.29.7</text>
+  <text x="565" y="133" text-anchor="middle" fill="#8892b0" font-size="10">(single public IP)</text>
+  <!-- Arrows -->
+  <line x1="215" y1="105" x2="260" y2="105" stroke="#7c83fd" stroke-width="1.5" marker-end="url(#an)"/>
+  <line x1="398" y1="105" x2="445" y2="105" stroke="#64ffda" stroke-width="1.5" marker-end="url(#an2)"/>
+  <defs>
+    <marker id="an" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#7c83fd"/></marker>
+    <marker id="an2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#64ffda"/></marker>
+  </defs>
+</svg>
+
+<h2>🔧 DHCP — Dynamic Host Configuration Protocol (Q9)</h2>
+
+<div class="concept-box accent-left">
+  <p>DHCP provides a client device with: <strong>IP address AND configuration information</strong></p>
+  <p>Configuration includes: subnet mask, default gateway, DNS server address</p>
+  <p>DHCP does NOT provide: encryption keys, bandwidth guarantees, DNS <em>resolution</em> (that's DNS server's job)</p>
+</div>
+
+<div class="concept-box yellow-left">
+  <h3>DHCP 4-Step Process (DORA)</h3>
+  <p>1. <strong>Discover</strong> — Client broadcasts to 255.255.255.255 (doesn't know its IP yet, source = 0.0.0.0)</p>
+  <p>2. <strong>Offer</strong> — DHCP server offers an IP address</p>
+  <p>3. <strong>Request</strong> — Client requests the offered IP</p>
+  <p>4. <strong>Acknowledge</strong> — Server confirms the assignment</p>
+</div>
+
+<h2>🌐 IPv6 vs IPv4 (Q26)</h2>
+
+<table>
+  <tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr>
+  <tr><td>Address size</td><td>32 bits</td><td>128 bits</td></tr>
+  <tr><td>Header size</td><td>Variable (min 20 bytes)</td><td>Fixed 40 bytes</td></tr>
+  <tr><td>Fragmentation</td><td>Yes (by routers)</td><td>No (only by source)</td></tr>
+  <tr><td>Checksum</td><td>Yes (header checksum)</td><td>No checksum field</td></tr>
+  <tr><td>TTL equivalent</td><td>TTL field</td><td>Hop Limit field</td></tr>
+  <tr><td>Transition method</td><td>—</td><td><strong>Tunneling</strong> (IPv6 inside IPv4)</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ IPv4→IPv6 Transition = Tunneling (Q26)</h4>
+  <p>The technique used to transition from IPv4 to IPv6 is <strong>Tunneling</strong> — an IPv6 datagram is carried as the <em>payload</em> inside an IPv4 datagram ("packet within a packet"). Not subnetting, not fragmentation, not replication.</p>
+</div>
+
+<h2>📊 IPv4 Addressing Classes (Operasyon)</h2>
+
+<table>
+  <tr><th>Class</th><th>First octet</th><th>Network bits</th><th>Host bits</th><th>Networks possible</th></tr>
+  <tr><td><strong>A</strong></td><td>1–126</td><td>8</td><td>24</td><td>2^7 = 128</td></tr>
+  <tr><td><strong>B</strong></td><td>128–191</td><td>16</td><td>16</td><td>2^14</td></tr>
+  <tr><td><strong>C</strong></td><td>192–223</td><td>24</td><td>8</td><td>2^21</td></tr>
+</table>
+
+<div class="concept-box yellow-left">
+  <h3>CIDR / Subnet Notation</h3>
+  <p>Format: <code>a.b.c.d/x</code> where x = number of bits in the subnet portion.</p>
+  <p>Example: <code>200.23.16.0/23</code> → 23 bits for network, 9 bits for hosts → 2^9 - 2 = 510 usable hosts</p>
+  <p><strong>Subnet mask</strong> = leftmost x bits are all 1s, rest are 0s.</p>
+  <p>/24 → 255.255.255.0 | /16 → 255.255.0.0 | /8 → 255.0.0.0</p>
+</div>
+
+<h2>🏷️ VLAN (Q24)</h2>
+<div class="concept-box accent-left">
+  <p><strong>VLAN = Virtual Local Area Network</strong></p>
+  <p>Allows logical segmentation of a physical network into multiple isolated broadcast domains without requiring separate physical infrastructure.</p>
+</div>
+
+<h2 style="color:var(--accent3)">🧪 MCQ Drill — Topic 3 (10 Questions)</h2>
+
+<div class="quiz-block">
+  <div class="q-num">Q1 — Jan 2025 Q17 — THE MISSED QUESTION</div>
+  <p class="question">The ___ connects two or more computers that are apart but reside in the same or different cities.</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q1')">A) LAN</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">B) WAN</div>
+    <div class="opt correct" onclick="answer(this,'correct','q1')">C) MAN</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">D) ISP</div>
+  </div>
+  <div class="explanation" id="exp-q1">✅ <strong>C — MAN (Metropolitan Area Network)</strong>. LAN = one building. WAN = country/global scale. MAN = city scale (same or different cities). You chose WAN in January — fix this!</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q2 — Jan 2025 Q28 — THE OTHER MISSED QUESTION</div>
+  <p class="question">The bandwidth is ___.</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q2')">A) Time between the start and completion of an event</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">B) Rate (bits/time unit) at which bits are being sent from sender to receiver</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">C) Speed at which a connection is established between two devices</div>
+    <div class="opt correct" onclick="answer(this,'correct','q2')">D) Amount of data that can be transmitted in a fixed amount of time</div>
+  </div>
+  <div class="explanation" id="exp-q2">✅ <strong>D is correct — Bandwidth = capacity</strong>. Option A = Latency. Option B = Throughput (what you chose in January — it sounds right but describes the ACTUAL rate, not the capacity). Option D describes the maximum capacity = Bandwidth.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q3 — Jan 2025 Q2</div>
+  <p class="question">What is the primary goal of Network Address Translation (NAT)?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q3')">A) Assign unique MAC addresses to devices</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">B) Encrypt IP addresses for security</div>
+    <div class="opt correct" onclick="answer(this,'correct','q3')">C) Allow multiple devices to share a single public IP address</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">D) Optimize routing algorithms</div>
+  </div>
+  <div class="explanation" id="exp-q3">✅ <strong>C is correct.</strong> NAT's primary goal is IP address conservation — many private IPs share one public IP. It does NOT assign MACs (that's hardware/manufacturer), does NOT encrypt (that's TLS/IPSec).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q4 — Jan 2025 Q9</div>
+  <p class="question">What does DHCP provide to a client device?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q4')">A) Application-level bandwidth guarantees</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">B) Encryption keys</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">C) DNS resolution services</div>
+    <div class="opt correct" onclick="answer(this,'correct','q4')">D) IP address and configuration information</div>
+  </div>
+  <div class="explanation" id="exp-q4">✅ <strong>D is correct.</strong> DHCP dynamically assigns the IP address + subnet mask + default gateway + DNS server address. It does not provide encryption keys or bandwidth guarantees. It provides the DNS server address (not DNS resolution itself).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q5 — Jan 2025 Q26</div>
+  <p class="question">What technique is used to transition from IPv4 to IPv6 networks?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q5')">A) Packet replication</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">B) Address fragmentation</div>
+    <div class="opt correct" onclick="answer(this,'correct','q5')">C) Tunneling</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">D) Subnetting</div>
+  </div>
+  <div class="explanation" id="exp-q5">✅ <strong>C — Tunneling.</strong> IPv6 datagrams are encapsulated as the payload of IPv4 datagrams so they can travel through IPv4 infrastructure — "packet within a packet." Not subnetting (that's IP addressing), not fragmentation (different concept).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q6 — Jan 2025 Q24</div>
+  <p class="question">What does the acronym VLAN stand for?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q6')">A) Virtual Local Area Node</div>
+    <div class="opt correct" onclick="answer(this,'correct','q6')">B) Virtual Local Area Network</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">C) Virtual Logical Address Network</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">D) Virtual Linear Access Node</div>
+  </div>
+  <div class="explanation" id="exp-q6">✅ <strong>B is correct.</strong> VLAN = Virtual Local Area Network. The distractors swap individual words (Node vs Network, Logical vs Local, Linear vs Local) — read carefully!</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q7 — Packet Delay Calculation</div>
+  <p class="question">Host H2 sends a packet of 20 bits to router R1. R1 takes 10 sec to service 1 bit. Link L1 is 20m, propagation speed = 10 m/sec. How long until the packet arrives at R2?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q7')">A) 2</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">B) 200</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">C) 198</div>
+    <div class="opt correct" onclick="answer(this,'correct','q7')">D) 202</div>
+  </div>
+  <div class="explanation" id="exp-q7">✅ <strong>D = 202.</strong> d_trans = 20 bits × 10 sec/bit = 200 sec. d_prop = 20m ÷ 10 m/sec = 2 sec. Total = 200 + 2 = 202 sec. Option B (200) forgets propagation. Option A (2) forgets transmission. Option C (198) subtracts instead of adds.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q8 — Operasyon (IPv4 Class C)</div>
+  <p class="question">In the IPv4 addressing format, the number of networks allowed under Class C addresses is:</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q8')">A) 2^14</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">B) 2^24</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">C) 2^7</div>
+    <div class="opt correct" onclick="answer(this,'correct','q8')">D) 2^21</div>
+  </div>
+  <div class="explanation" id="exp-q8">✅ <strong>D = 2^21.</strong> Class C has 24 bits for network. The first 3 bits are fixed (110), leaving 21 bits for the network ID → 2^21 networks. Class A = 2^7, Class B = 2^14, Class C = 2^21.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q9 — Operasyon (IPv4 Class A)</div>
+  <p class="question">In the IPv4 addressing format, the number of networks allowed under Class A addresses is:</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q9')">A) 2^7</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">B) 2^21</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">C) 2^14</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">D) 2^24</div>
+  </div>
+  <div class="explanation" id="exp-q9">✅ <strong>A = 2^7.</strong> Class A has 8 bits for network. The first bit is fixed (0), leaving 7 bits for the network ID → 2^7 = 128 networks. But each has 2^24 hosts!</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q10 — True Internet Service Provider (ISP)</div>
+  <p class="question">What is true about the Internet service provider (ISP)?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q10')">A) ISPs are isolated from each other with no direct connections</div>
+    <div class="opt" onclick="answer(this,'wrong','q10')">B) ISPs only provide connection services, not software or hosting</div>
+    <div class="opt correct" onclick="answer(this,'correct','q10')">C) ISPs are connected to each other through network access points on the Internet backbone</div>
+    <div class="opt" onclick="answer(this,'wrong','q10')">D) ISPs manage only the last-mile connection to homes</div>
+  </div>
+  <div class="explanation" id="exp-q10">✅ <strong>C is correct.</strong> ISPs interconnect through Network Access Points (NAPs) and Internet Exchange Points (IXPs) on the backbone. They can also provide software, email, hosting, and more — not just connectivity.</div>
+</div>
+
+</main>
+<script>
+function answer(el,type,qid){
+  const block=el.closest('.quiz-block');
+  block.querySelectorAll('.opt').forEach(o=>{o.style.pointerEvents='none';if(o!==el)o.classList.add('disabled')});
+  if(type==='correct')el.classList.add('correct');
+  else{el.classList.add('wrong');block.querySelector('.correct').classList.add('correct')}
+  const exp=document.getElementById('exp-'+qid);
+  if(exp)exp.classList.add('show');
+}
+</script>
+</body>
+</html>

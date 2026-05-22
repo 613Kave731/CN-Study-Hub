@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Layer + OSI Stack — CN Study Hub</title>
+<style>
+:root{--bg:#0f1117;--bg2:#1a1d27;--bg3:#22263a;--border:#2e3248;--text:#e8eaf6;--muted:#8892b0;--accent:#64ffda;--accent2:#7c83fd;--accent3:#f7c948;--accent4:#ff6b6b;--green:#69db7c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.7}
+a{color:var(--accent)}
+header{background:var(--bg2);border-bottom:2px solid #fa8231;padding:1.5rem 2rem}
+nav{font-size:0.85rem;color:var(--muted);margin-bottom:0.5rem}
+header h1{font-size:1.8rem;color:#fa8231}
+.subtitle{color:var(--muted);margin-top:0.3rem;font-size:0.95rem}
+main{max-width:900px;margin:0 auto;padding:2rem}
+h2{color:#fa8231;font-size:1.2rem;margin:2rem 0 0.8rem;padding-bottom:0.3rem;border-bottom:1px solid var(--border)}
+h3{color:var(--accent);font-size:1rem;margin:1.2rem 0 0.5rem}
+p{color:var(--muted);margin-bottom:0.8rem}
+strong{color:var(--text)}
+.concept-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1rem 0}
+.concept-box.orange-left{border-left:4px solid #fa8231}
+.concept-box.accent-left{border-left:4px solid var(--accent)}
+.concept-box.yellow-left{border-left:4px solid var(--accent3)}
+.trap-box{background:var(--bg2);border:1px solid var(--accent3);border-radius:8px;padding:1.2rem;margin:1rem 0}
+.trap-box h4{color:var(--accent3);margin-bottom:0.5rem}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.88rem}
+th{background:var(--bg3);color:var(--muted);text-align:left;padding:0.6rem 0.8rem;border-bottom:2px solid var(--border)}
+td{padding:0.6rem 0.8rem;border-bottom:1px solid var(--bg3);color:var(--muted)}
+td strong{color:var(--text)}
+tr:hover td{background:var(--bg3)}
+.quiz-block{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.4rem;margin:1.2rem 0}
+.question{color:var(--text);font-weight:600;margin-bottom:1rem;font-size:0.97rem}
+.q-num{color:var(--accent3);font-size:0.8rem;font-weight:700;text-transform:uppercase;margin-bottom:0.4rem}
+.options{display:flex;flex-direction:column;gap:0.5rem}
+.opt{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:0.7rem 1rem;cursor:pointer;font-size:0.88rem;color:var(--muted);transition:all 0.15s}
+.opt:hover{border-color:#fa8231;color:var(--text)}
+.opt.correct{background:#0d2e23;border-color:var(--green);color:var(--green);pointer-events:none}
+.opt.wrong{background:#2e0d0d;border-color:var(--accent4);color:var(--accent4);pointer-events:none}
+.opt.disabled{pointer-events:none;opacity:0.6}
+.explanation{background:var(--bg3);border-left:3px solid var(--green);padding:0.8rem 1rem;margin-top:0.8rem;font-size:0.87rem;color:var(--muted);display:none;border-radius:0 6px 6px 0}
+.explanation.show{display:block}
+.osi-grid{display:grid;grid-template-columns:60px 1fr 1fr 1fr;gap:2px;margin:1rem 0}
+.osi-row{display:contents}
+.osi-num{background:var(--bg3);border:1px solid var(--border);text-align:center;padding:0.5rem;font-weight:700;color:var(--accent3);font-size:1rem}
+.osi-name{background:var(--bg2);border:1px solid var(--border);padding:0.5rem 0.8rem;font-weight:600}
+.osi-proto{background:var(--bg2);border:1px solid var(--border);padding:0.5rem 0.8rem;color:var(--muted);font-size:0.83rem}
+.osi-device{background:var(--bg2);border:1px solid var(--border);padding:0.5rem 0.8rem;color:var(--accent2);font-size:0.83rem}
+.l7{color:var(--accent)}
+.l4{color:var(--green)}
+.l3{color:var(--accent2)}
+.l2{color:#fa8231}
+.l1{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <nav>← <a href="index.html">Study Hub</a></nav>
+  <h1>🔗 Topic 5 — Link Layer + OSI Stack</h1>
+  <p class="subtitle">Q3, Q4, Q8, Q13, Q15, Q16, Q20, Q24 in Jan 2025 + MAC protocols, ARP, VLAN, duplex</p>
+</header>
+<main>
+
+<h2>🏛️ ISO/OSI 7-Layer Model — Know All Layer Numbers!</h2>
+
+<div class="concept-box orange-left">
+  <p>The exam directly tested layer numbers in Q15 (Application = 7) and Q16 (Link = 2). Know all 7!</p>
+</div>
+
+<!-- OSI Table -->
+<div class="osi-grid">
+  <div style="background:var(--bg3);border:1px solid var(--border);padding:0.5rem;text-align:center;font-size:0.75rem;color:var(--muted)">Layer #</div>
+  <div style="background:var(--bg3);border:1px solid var(--border);padding:0.5rem;font-size:0.75rem;color:var(--muted)">Layer Name</div>
+  <div style="background:var(--bg3);border:1px solid var(--border);padding:0.5rem;font-size:0.75rem;color:var(--muted)">Key Protocols</div>
+  <div style="background:var(--bg3);border:1px solid var(--border);padding:0.5rem;font-size:0.75rem;color:var(--muted)">Device</div>
+  <div class="osi-num l7">7</div><div class="osi-name l7">Application</div><div class="osi-proto">HTTP, SMTP, DNS, FTP, SSH</div><div class="osi-device">—</div>
+  <div class="osi-num" style="color:#b39ddb">6</div><div class="osi-name" style="color:#b39ddb">Presentation</div><div class="osi-proto">SSL/TLS, encoding</div><div class="osi-device">—</div>
+  <div class="osi-num" style="color:#80cbc4">5</div><div class="osi-name" style="color:#80cbc4">Session</div><div class="osi-proto">NetBIOS, RPC</div><div class="osi-device">—</div>
+  <div class="osi-num l4">4</div><div class="osi-name l4">Transport</div><div class="osi-proto">TCP, UDP</div><div class="osi-device">—</div>
+  <div class="osi-num l3">3</div><div class="osi-name l3">Network</div><div class="osi-proto">IP, ICMP, BGP, OSPF</div><div class="osi-device">Router</div>
+  <div class="osi-num l2">2</div><div class="osi-name l2">Link (Data Link)</div><div class="osi-proto">Ethernet, WiFi, ARP, MAC</div><div class="osi-device">Switch ← Q20!</div>
+  <div class="osi-num l1">1</div><div class="osi-name l1">Physical</div><div class="osi-proto">Bits, cables, radio</div><div class="osi-device">Hub, repeater</div>
+</div>
+
+<div class="trap-box">
+  <h4>⚠️ Device-to-Layer Mapping — Exam Favourite</h4>
+  <p>• <strong>Switch</strong> = Layer 2 (Link layer) — Q20 tested this!</p>
+  <p>• <strong>Router</strong> = Layer 3 (Network layer)</p>
+  <p>• <strong>Hub</strong> = Layer 1 (Physical layer)</p>
+  <p>Memory trick: "<strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing" (top to bottom: Application, Presentation, Session, Transport, Network, Data Link, Physical)</p>
+</div>
+
+<!-- SVG: OSI Stack -->
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;margin:1rem 0">
+  <rect width="500" height="200" rx="10" fill="#1a1d27" stroke="#2e3248"/>
+  <text x="250" y="20" text-anchor="middle" fill="#fa8231" font-size="12" font-weight="700">TCP/IP vs OSI (exam uses both!)</text>
+  <!-- TCP/IP side -->
+  <text x="90" y="38" text-anchor="middle" fill="#8892b0" font-size="10">TCP/IP Model</text>
+  <rect x="20" y="42" width="140" height="24" rx="3" fill="#1a2a3a" stroke="#64ffda"/>
+  <text x="90" y="59" text-anchor="middle" fill="#64ffda" font-size="10">Application (7,6,5)</text>
+  <rect x="20" y="68" width="140" height="24" rx="3" fill="#1a2a1a" stroke="#69db7c"/>
+  <text x="90" y="85" text-anchor="middle" fill="#69db7c" font-size="10">Transport (4)</text>
+  <rect x="20" y="94" width="140" height="24" rx="3" fill="#1a1a2e" stroke="#7c83fd"/>
+  <text x="90" y="111" text-anchor="middle" fill="#7c83fd" font-size="10">Internet/Network (3)</text>
+  <rect x="20" y="120" width="140" height="24" rx="3" fill="#2a1a0a" stroke="#fa8231"/>
+  <text x="90" y="137" text-anchor="middle" fill="#fa8231" font-size="10">Link (2)</text>
+  <rect x="20" y="146" width="140" height="24" rx="3" fill="#1a1a1a" stroke="#8892b0"/>
+  <text x="90" y="163" text-anchor="middle" fill="#8892b0" font-size="10">Physical (1)</text>
+  <!-- OSI side -->
+  <text x="390" y="38" text-anchor="middle" fill="#8892b0" font-size="10">OSI Model (7 layers)</text>
+  <rect x="320" y="42" width="160" height="24" rx="3" fill="#1a2a3a" stroke="#64ffda"/>
+  <text x="400" y="59" text-anchor="middle" fill="#64ffda" font-size="10">7-Application, 6-Presentation, 5-Session</text>
+  <rect x="320" y="68" width="160" height="24" rx="3" fill="#1a2a1a" stroke="#69db7c"/>
+  <text x="400" y="85" text-anchor="middle" fill="#69db7c" font-size="10">4 - Transport</text>
+  <rect x="320" y="94" width="160" height="24" rx="3" fill="#1a1a2e" stroke="#7c83fd"/>
+  <text x="400" y="111" text-anchor="middle" fill="#7c83fd" font-size="10">3 - Network</text>
+  <rect x="320" y="120" width="160" height="24" rx="3" fill="#2a1a0a" stroke="#fa8231"/>
+  <text x="400" y="137" text-anchor="middle" fill="#fa8231" font-size="10">2 - Data Link (Link)</text>
+  <rect x="320" y="146" width="160" height="24" rx="3" fill="#1a1a1a" stroke="#8892b0"/>
+  <text x="400" y="163" text-anchor="middle" fill="#8892b0" font-size="10">1 - Physical</text>
+  <!-- Bridge -->
+  <line x1="163" y1="110" x2="317" y2="110" stroke="#2e3248" stroke-dasharray="3" stroke-width="1"/>
+  <text x="240" y="107" text-anchor="middle" fill="#2e3248" font-size="9">same layers</text>
+</svg>
+
+<h2>📡 MAC Access Protocols — Q8 (FDMA)</h2>
+
+<table>
+  <tr><th>Protocol Type</th><th>How it works</th><th>Exam Keyword</th></tr>
+  <tr><td><strong>FDMA</strong> (Frequency Division)</td><td>Each station gets a <strong>fixed frequency band</strong> — never shares frequencies</td><td>"each station assigns fixed frequency band"</td></tr>
+  <tr><td><strong>TDMA</strong> (Time Division)</td><td>Time divided into <strong>equal size slots</strong> — each station gets a slot</td><td>"time divided into equal size slots"</td></tr>
+  <tr><td><strong>Polling</strong> (Taking Turns)</td><td>Master node <strong>invites</strong> other nodes to transmit in turn</td><td>"master node invites other nodes to transmit in turn"</td></tr>
+  <tr><td><strong>Token Ring</strong></td><td>Access to channel in <strong>"rounds"</strong> — pass a token</td><td>"access to channel in rounds"</td></tr>
+  <tr><td><strong>CSMA/CD</strong> (Random Access)</td><td>Listen before transmit, detect/handle collisions</td><td>Reduces wasted time from collisions</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ FDMA vs TDMA Confusion (Q8)</h4>
+  <p><strong>FDMA</strong> = divide by <em>frequency</em> → "each station assigns fixed frequency band" ✅</p>
+  <p><strong>TDMA</strong> = divide by <em>time</em> → "time divided into equal size slots" (this is TDMA, not FDMA!)</p>
+  <p>"Master node invites" = Polling. "Access in rounds" = Token Ring. Know which keyword belongs to which protocol!</p>
+</div>
+
+<h2>🔀 Switch Behavior — Q3</h2>
+
+<div class="concept-box accent-left">
+  <p>When a switch receives a frame with a <strong>destination MAC address NOT in its table</strong>:</p>
+  <p>→ It <strong>broadcasts (floods) the frame on ALL interfaces EXCEPT the one it arrived on</strong></p>
+  <p>This is called "flooding" and it is how the switch learns — when the destination replies, the switch records its MAC address and port in the table.</p>
+</div>
+
+<table>
+  <tr><th>Scenario</th><th>Switch Action</th></tr>
+  <tr><td>Destination MAC IS in table</td><td>Forward only on the specific port</td></tr>
+  <tr><td>Destination MAC NOT in table</td><td><strong>Flood on all ports EXCEPT incoming port</strong> (Q3 answer)</td></tr>
+  <tr><td>Destination is broadcast (FF:FF:FF:FF:FF:FF)</td><td>Flood on all ports</td></tr>
+  <tr><td>Source MAC seen on a port</td><td>Add/update source MAC → port mapping in table</td></tr>
+</table>
+
+<h2>🔗 ARP — Address Resolution Protocol (Q4)</h2>
+
+<div class="concept-box accent-left">
+  <p>ARP maps <strong>IP addresses → MAC addresses</strong> within a LAN.</p>
+  <p>• When a host wants to send to an IP but doesn't know the MAC, it broadcasts an ARP Request</p>
+  <p>• The host with that IP replies with its MAC address (ARP Reply)</p>
+  <p>• DHCP maps nothing to MAC — it assigns IPs. DNS maps domain names to IPs. Neither maps IP→MAC.</p>
+</div>
+
+<h2>↔️ Duplex Modes — Q13</h2>
+
+<table>
+  <tr><th>Mode</th><th>Description</th><th>Exam answer</th></tr>
+  <tr><td><strong>Full-duplex</strong></td><td>Both stations can <strong>transmit AND receive simultaneously</strong></td><td>"both stations transmit and receive simultaneously"</td></tr>
+  <tr><td><strong>Half-duplex</strong></td><td>Only ONE device can transmit at a time; used when no need for simultaneous communication</td><td>"used in cases where there is no need for communication in both directions at the same time"</td></tr>
+  <tr><td><strong>Simplex</strong></td><td>Data flows in ONE direction only (full channel capacity one way)</td><td>"use entire capacity of channel to send data in one direction"</td></tr>
+</table>
+
+<div class="trap-box">
+  <h4>⚠️ Half-Duplex Trap (Q13)</h4>
+  <p>Q13 showed 4 options. Option C ("used when no need for communication in both directions at the same time") is correct for half-duplex. Option D ("only one device can transmit, other can only receive") describes <strong>simplex</strong>, not half-duplex! In half-duplex, BOTH can transmit — just not at the same time.</p>
+</div>
+
+<h2>🌐 LAN Characteristics (Operasyon)</h2>
+
+<div class="concept-box yellow-left">
+  <p>What is true about a Local Area Network (LAN):</p>
+  <p>✅ Correct: "The group of computers and devices are connected together by a switch or stack of switches using a private addressing scheme as defined by the TCP/IP protocol."</p>
+  <p>❌ Wrong: "Devices used are Optic wires, Microwaves and Satellites" — those are WAN technologies</p>
+  <p>❌ Wrong: "Due to long-distance transmission, noise tends to be more" — LANs are short distance, LOW noise</p>
+</div>
+
+<h2 style="color:#fa8231">🧪 MCQ Drill — Topic 5 (10 Questions)</h2>
+
+<div class="quiz-block">
+  <div class="q-num">Q1 — Jan 2025 Q15</div>
+  <p class="question">Considering the ISO/OSI stack, what is the layer number of the Application layer?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q1')">A) 7</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">B) 5</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">C) 3</div>
+    <div class="opt" onclick="answer(this,'wrong','q1')">D) 2</div>
+  </div>
+  <div class="explanation" id="exp-q1">✅ <strong>A — Layer 7.</strong> Application = 7 (top). Presentation = 6. Session = 5. Transport = 4. Network = 3. Link = 2. Physical = 1 (bottom).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q2 — Jan 2025 Q16</div>
+  <p class="question">Considering the ISO/OSI stack, what is the layer number of the Link layer?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q2')">A) 2</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">B) 5</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">C) 4</div>
+    <div class="opt" onclick="answer(this,'wrong','q2')">D) 1</div>
+  </div>
+  <div class="explanation" id="exp-q2">✅ <strong>A — Layer 2.</strong> Link (Data Link) = Layer 2. Physical = Layer 1. Don't confuse Link (2) with Physical (1).</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q3 — Jan 2025 Q3</div>
+  <p class="question">What happens when a switch receives a frame with a destination MAC address NOT in its table?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q3')">A) It forwards the frame to a central router</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">B) It discards the frame</div>
+    <div class="opt correct" onclick="answer(this,'correct','q3')">C) It broadcasts the frame on all interfaces except the one it arrived on</div>
+    <div class="opt" onclick="answer(this,'wrong','q3')">D) It buffers the frame until the destination is learned</div>
+  </div>
+  <div class="explanation" id="exp-q3">✅ <strong>C — Flooding.</strong> Unknown MAC → flood all ports EXCEPT the incoming port. This allows the destination to receive the frame and reply, which is how the switch learns and updates its MAC table.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q4 — Jan 2025 Q4</div>
+  <p class="question">Which protocol is used to map IP addresses to MAC addresses in a LAN?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q4')">A) DHCP</div>
+    <div class="opt correct" onclick="answer(this,'correct','q4')">B) ARP</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">C) DNS</div>
+    <div class="opt" onclick="answer(this,'wrong','q4')">D) HTTP</div>
+  </div>
+  <div class="explanation" id="exp-q4">✅ <strong>B — ARP (Address Resolution Protocol).</strong> ARP resolves IP → MAC within a LAN. DNS resolves domain names → IP. DHCP assigns IPs. HTTP is a web application protocol.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q5 — Jan 2025 Q8</div>
+  <p class="question">What is true when talking about FDMA?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q5')">A) Each station assigns a fixed frequency band</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">B) Time divided into equal size slots</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">C) Master node invites other nodes to transmit in turn</div>
+    <div class="opt" onclick="answer(this,'wrong','q5')">D) Access to channel in "rounds"</div>
+  </div>
+  <div class="explanation" id="exp-q5">✅ <strong>A — Fixed frequency band.</strong> FDMA = Frequency Division Multiple Access → frequency. B = TDMA (time). C = Polling. D = Token Ring. Each protocol has one defining keyword — memorise these pairings!</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q6 — Jan 2025 Q13</div>
+  <p class="question">What is true when talking about half-duplex?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q6')">A) Both stations can transmit and receive simultaneously</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">B) Use the entire capacity of the channel to send data in one direction</div>
+    <div class="opt correct" onclick="answer(this,'correct','q6')">C) It is used in cases where there is no need for communication in both directions at the same time</div>
+    <div class="opt" onclick="answer(this,'wrong','q6')">D) Only one of the two devices on a link can transmit, the other can ONLY receive</div>
+  </div>
+  <div class="explanation" id="exp-q6">✅ <strong>C is correct.</strong> Half-duplex = bidirectional but not simultaneously. A = full-duplex. B = simplex (one direction only). D = simplex (one device permanently transmits). In half-duplex, BOTH devices CAN transmit — just not at the same time.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q7 — Jan 2025 Q20</div>
+  <p class="question">The switch is a ___ device.</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q7')">A) Network layer</div>
+    <div class="opt correct" onclick="answer(this,'correct','q7')">B) Link layer</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">C) Application layer</div>
+    <div class="opt" onclick="answer(this,'wrong','q7')">D) Physical layer</div>
+  </div>
+  <div class="explanation" id="exp-q7">✅ <strong>B — Link layer (Layer 2).</strong> Switches operate at Layer 2 using MAC addresses. Routers operate at Layer 3 (Network). Hubs operate at Layer 1 (Physical). Application layer devices don't forward packets at all.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q8 — Operasyon (Physical Layer)</div>
+  <p class="question">Considering the ISO/OSI stack, what is the layer number of the Physical layer?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q8')">A) 4</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">B) 3</div>
+    <div class="opt correct" onclick="answer(this,'correct','q8')">C) 1</div>
+    <div class="opt" onclick="answer(this,'wrong','q8')">D) 2</div>
+  </div>
+  <div class="explanation" id="exp-q8">✅ <strong>C — Layer 1.</strong> Physical is the bottom layer. It handles bits, cables, radio signals. Layer 2 = Link. Layer 3 = Network. Layer 4 = Transport.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q9 — Operasyon (Polling)</div>
+  <p class="question">What is true when talking about the polling "Taking Turns" MAC protocol?</p>
+  <div class="options">
+    <div class="opt correct" onclick="answer(this,'correct','q9')">A) Master node invites other nodes to transmit in turn</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">B) Each station assigns a fixed frequency band</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">C) Time divided into equal size slots</div>
+    <div class="opt" onclick="answer(this,'wrong','q9')">D) Access to channel in "rounds"</div>
+  </div>
+  <div class="explanation" id="exp-q9">✅ <strong>A — Master node invites.</strong> In polling, a central master node polls each slave node sequentially, inviting them to transmit. B = FDMA. C = TDMA. D = Token Ring.</div>
+</div>
+
+<div class="quiz-block">
+  <div class="q-num">Q10 — LAN vs Client-Server</div>
+  <p class="question">What is true when talking about client-server architecture?</p>
+  <div class="options">
+    <div class="opt" onclick="answer(this,'wrong','q10')">A) All computers are intermittently connected and change IP addresses</div>
+    <div class="opt correct" onclick="answer(this,'correct','q10')">B) Computers provide resources and offer services to other computers (servers to clients)</div>
+    <div class="opt" onclick="answer(this,'wrong','q10')">C) This is the basis of file-sharing (P2P)</div>
+    <div class="opt" onclick="answer(this,'wrong','q10')">D) Computers have the same role at the same time</div>
+  </div>
+  <div class="explanation" id="exp-q10">✅ <strong>B is correct.</strong> In client-server, servers have permanent IPs and provide services; clients request them. A describes P2P. C describes P2P (BitTorrent). D describes P2P. Client-server has ASYMMETRIC roles — server provides, client consumes.</div>
+</div>
+
+</main>
+<script>
+function answer(el,type,qid){
+  const block=el.closest('.quiz-block');
+  block.querySelectorAll('.opt').forEach(o=>{o.style.pointerEvents='none';if(o!==el)o.classList.add('disabled')});
+  if(type==='correct')el.classList.add('correct');
+  else{el.classList.add('wrong');block.querySelector('.correct').classList.add('correct')}
+  const exp=document.getElementById('exp-'+qid);
+  if(exp)exp.classList.add('show');
+}
+</script>
+</body>
+</html>

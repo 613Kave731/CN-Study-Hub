@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networks — Exam Study Hub</title>
+<style>
+:root {
+  --bg: #0f1117; --bg2: #1a1d27; --bg3: #22263a;
+  --border: #2e3248; --text: #e8eaf6; --muted: #8892b0;
+  --accent: #64ffda; --accent2: #7c83fd; --accent3: #f7c948;
+  --accent4: #ff6b6b; --green: #69db7c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 2rem; text-align: center; }
+header h1 { font-size: 2.2rem; color: var(--accent); letter-spacing: -0.5px; }
+header p { color: var(--muted); margin-top: 0.4rem; font-size: 1rem; }
+.badge-row { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+.badge { background: var(--bg3); border: 1px solid var(--border); border-radius: 20px; padding: 0.3rem 1rem; font-size: 0.85rem; }
+.badge span { color: var(--accent); font-weight: 700; }
+
+.exam-strip-section { padding: 2rem 2rem 0; max-width: 1100px; margin: 0 auto; }
+.exam-strip-section h2 { color: var(--accent2); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.8rem; }
+.exam-strip { display: flex; height: 36px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.tw { display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; color: var(--bg); overflow: hidden; white-space: nowrap; transition: opacity 0.2s; cursor: default; }
+.tw:hover { opacity: 0.85; }
+.tw-1 { background: var(--accent); width: 23%; }
+.tw-2 { background: var(--accent2); width: 23%; }
+.tw-3 { background: var(--accent3); width: 20%; }
+.tw-4 { background: var(--green); width: 17%; }
+.tw-5 { background: #fa8231; width: 10%; }
+.tw-6 { background: var(--accent4); width: 7%; }
+.strip-legend { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.7rem; }
+.leg { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--muted); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+.section { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+.section-title { color: var(--accent2); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.2rem; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; cursor: pointer; position: relative; overflow: hidden; }
+.card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.card.c1::before { background: var(--accent); }
+.card.c2::before { background: var(--accent2); }
+.card.c3::before { background: var(--accent3); }
+.card.c4::before { background: var(--green); }
+.card.c5::before { background: #fa8231; }
+.card-num { font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.4rem; }
+.card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.72rem; color: var(--muted); }
+.tag.hot { color: var(--accent4); border-color: var(--accent4); }
+.card-footer { margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; }
+.q-count { font-size: 0.8rem; color: var(--accent); font-weight: 700; }
+.go-btn { background: var(--bg3); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 0.35rem 0.9rem; font-size: 0.82rem; cursor: pointer; }
+.card:hover .go-btn { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.traps { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+.trap-card { background: var(--bg2); border: 1px solid var(--accent3); border-radius: 10px; padding: 1.2rem; }
+.trap-card .trap-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.trap-card h4 { color: var(--accent3); margin-bottom: 0.4rem; font-size: 1rem; }
+.trap-card p { color: var(--muted); font-size: 0.87rem; line-height: 1.5; }
+.trap-card code { background: var(--bg3); padding: 0.1rem 0.4rem; border-radius: 3px; color: var(--accent2); font-size: 0.85rem; }
+
+.missed-section { background: var(--bg2); border: 1px solid var(--accent4); border-radius: 12px; padding: 1.5rem; }
+.missed-section h3 { color: var(--accent4); margin-bottom: 1rem; }
+.missed-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.missed-table th { color: var(--muted); font-weight: 600; text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+.missed-table td { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--bg3); vertical-align: top; }
+.missed-table tr:last-child td { border-bottom: none; }
+.wrong { color: var(--accent4); }
+.correct-ans { color: var(--green); }
+
+footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚡ Computer Networks — Exam Study Hub</h1>
+  <p>4-Day Sprint · Goal: 28/30 (93%) · Based on January 2025 Exam Analysis</p>
+  <div class="badge-row">
+    <div class="badge">Jan 2025: <span>27/30</span></div>
+    <div class="badge">Questions: <span>30 MCQ</span></div>
+    <div class="badge">Topics: <span>5 Chapters</span></div>
+    <div class="badge">MCQ drills: <span>50+</span></div>
+    <div class="badge">Target: <span>28/30 ✓</span></div>
+  </div>
+</header>
+
+<div class="exam-strip-section">
+  <h2>📊 Exam Structure — Topic Weight Analysis</h2>
+  <div class="exam-strip">
+    <div class="tw tw-1">HTTP/REST+Sockets 23%</div>
+    <div class="tw tw-2">Link+OSI 23%</div>
+    <div class="tw tw-3">Network Layer 20%</div>
+    <div class="tw tw-4">Transport TCP/UDP 17%</div>
+    <div class="tw tw-5">Routing/SDN 10%</div>
+    <div class="tw tw-6">Other 7%</div>
+  </div>
+  <div class="strip-legend">
+    <div class="leg"><div class="leg-dot" style="background:var(--accent)"></div>HTTP/REST + Sockets (7 Qs)</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--accent2)"></div>Link Layer + OSI Stack (7 Qs)</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--accent3)"></div>Network Layer: IP/NAT/DHCP (6 Qs)</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>Transport Layer: TCP/UDP (5 Qs)</div>
+    <div class="leg"><div class="leg-dot" style="background:#fa8231"></div>Forwarding/Routing/SDN (3 Qs)</div>
+    <div class="leg"><div class="leg-dot" style="background:var(--accent4)"></div>Other (MPLS, P2P) (2 Qs)</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">📚 Study Topics — Click a card to begin</div>
+  <div class="card-grid">
+
+    <a href="ch1_forwarding_routing.html" style="text-decoration:none;color:inherit">
+    <div class="card c1">
+      <div class="card-num">Topic 01 · Day 1</div>
+      <h3>Forwarding vs Routing</h3>
+      <p>Data Plane vs Control Plane, SDN, OpenFlow, BGP. The #1 concept students confuse.</p>
+      <div class="card-tags">
+        <span class="tag hot">⚠ You missed Q10</span>
+        <span class="tag">SDN</span><span class="tag">OpenFlow</span><span class="tag">BGP</span>
+      </div>
+      <div class="card-footer">
+        <span class="q-count">8 MCQ drills</span>
+        <span class="go-btn">Study →</span>
+      </div>
+    </div></a>
+
+    <a href="ch2_http_rest_sockets.html" style="text-decoration:none;color:inherit">
+    <div class="card c2">
+      <div class="card-num">Topic 02 · Day 1</div>
+      <h3>HTTP / REST / Sockets</h3>
+      <p>GET/POST/PUT/DELETE, HTTP request format, socket.sendto(), socket.accept(), P2P, cookies.</p>
+      <div class="card-tags">
+        <span class="tag hot">7 exam questions!</span>
+        <span class="tag">HTTP</span><span class="tag">REST</span><span class="tag">Sockets</span>
+      </div>
+      <div class="card-footer">
+        <span class="q-count">10 MCQ drills</span>
+        <span class="go-btn">Study →</span>
+      </div>
+    </div></a>
+
+    <a href="ch3_network_layer.html" style="text-decoration:none;color:inherit">
+    <div class="card c3">
+      <div class="card-num">Topic 03 · Day 2</div>
+      <h3>Network Layer: IP, NAT, DHCP</h3>
+      <p>IP addressing, subnetting, NAT, DHCP, IPv6, tunneling, packet delay formula, LAN/MAN/WAN.</p>
+      <div class="card-tags">
+        <span class="tag hot">⚠ You missed Q17 & Q28</span>
+        <span class="tag">IP</span><span class="tag">NAT</span><span class="tag">DHCP</span>
+      </div>
+      <div class="card-footer">
+        <span class="q-count">10 MCQ drills</span>
+        <span class="go-btn">Study →</span>
+      </div>
+    </div></a>
+
+    <a href="ch4_transport_layer.html" style="text-decoration:none;color:inherit">
+    <div class="card c4">
+      <div class="card-num">Topic 04 · Day 3</div>
+      <h3>Transport Layer: TCP vs UDP</h3>
+      <p>TCP sequence numbers, cumulative ACK, flow control (receive window), UDP checksum, SMTP over TCP.</p>
+      <div class="card-tags">
+        <span class="tag">TCP</span><span class="tag">UDP</span><span class="tag">Checksum</span><span class="tag">ACK</span>
+      </div>
+      <div class="card-footer">
+        <span class="q-count">8 MCQ drills</span>
+        <span class="go-btn">Study →</span>
+      </div>
+    </div></a>
+
+    <a href="ch5_link_layer_osi.html" style="text-decoration:none;color:inherit">
+    <div class="card c5">
+      <div class="card-num">Topic 05 · Day 3</div>
+      <h3>Link Layer + OSI Stack</h3>
+      <p>OSI 7 layers (numbers!), MAC protocols (FDMA/TDMA/polling), ARP, switches, half-duplex, VLAN.</p>
+      <div class="card-tags">
+        <span class="tag">OSI</span><span class="tag">MAC</span><span class="tag">ARP</span><span class="tag">VLAN</span>
+      </div>
+      <div class="card-footer">
+        <span class="q-count">10 MCQ drills</span>
+        <span class="go-btn">Study →</span>
+      </div>
+    </div></a>
+
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">🎯 Your January 2025 Mistakes — Fix these for +1 mark each</div>
+  <div class="missed-section">
+    <h3>❌ 3 Questions You Lost (27→30 requires getting all 3 correct)</h3>
+    <table class="missed-table">
+      <tr>
+        <th>Q#</th><th>Topic</th><th>What You Chose ❌</th><th>Correct Answer ✅</th><th>Study Page</th>
+      </tr>
+      <tr>
+        <td><strong>Q10</strong></td>
+        <td>Routing definition</td>
+        <td class="wrong">"Move packets from router's input to output" (= Forwarding!)</td>
+        <td class="correct-ans">"Determine good path taken by packets from source to destination"</td>
+        <td><a href="ch1_forwarding_routing.html">→ Topic 1</a></td>
+      </tr>
+      <tr>
+        <td><strong>Q17</strong></td>
+        <td>LAN / MAN / WAN</td>
+        <td class="wrong">WAN — connects computers in same/different cities</td>
+        <td class="correct-ans">MAN (Metropolitan Area Network) = same or different cities</td>
+        <td><a href="ch3_network_layer.html">→ Topic 3</a></td>
+      </tr>
+      <tr>
+        <td><strong>Q28</strong></td>
+        <td>Bandwidth vs Throughput</td>
+        <td class="wrong">"Rate (bits/time) at which bits are being sent" (= Throughput!)</td>
+        <td class="correct-ans">"Amount of data that can be transmitted in a fixed amount of time" (= Bandwidth capacity)</td>
+        <td><a href="ch3_network_layer.html">→ Topic 3</a></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">⚠️ Top 3 Exam Traps — Memorise these before the exam</div>
+  <div class="traps">
+    <div class="trap-card">
+      <div class="trap-icon">🪤</div>
+      <h4>Trap 1: Routing vs Forwarding</h4>
+      <p>The exam describes <strong>Forwarding</strong> ("move packets from input to output port") but calls it <strong>Routing</strong> in the question. Remember: Routing = <em>path planning</em> (global, algorithm). Forwarding = <em>execution</em> (local, hardware). You missed Q10 because of this exact swap.</p>
+    </div>
+    <div class="trap-card">
+      <div class="trap-icon">🪤</div>
+      <h4>Trap 2: Bandwidth vs Throughput</h4>
+      <p><strong>Bandwidth</strong> = capacity — <em>how much data CAN be transmitted</em> (a pipe's diameter). <strong>Throughput</strong> = actual rate at which bits <em>are being sent</em>. The exam uses near-identical wording. Option with "rate … bits being sent" = Throughput. Option with "amount that CAN be transmitted" = Bandwidth.</p>
+    </div>
+    <div class="trap-card">
+      <div class="trap-icon">🪤</div>
+      <h4>Trap 3: MAN vs WAN vs LAN</h4>
+      <p><strong>LAN</strong> = single building/campus. <strong>MAN</strong> = same or different <em>cities</em> (metropolitan). <strong>WAN</strong> = countries / global. The exam said "connects computers apart but in the same or different <em>cities</em>" — that is MAN, not WAN. WAN is for country-scale or larger.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">⚡ Quick-Fire Reference — Definitions to know cold</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0.8rem;">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">SDN</div>
+      <div style="color:var(--muted);font-size:0.82rem">Software Defined Networking — separates control plane from data plane</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">VLAN</div>
+      <div style="color:var(--muted);font-size:0.82rem">Virtual Local Area Network — logical segmentation of a network</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">NAT Goal</div>
+      <div style="color:var(--muted);font-size:0.82rem">Allow multiple devices to share ONE public IP address</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">ARP</div>
+      <div style="color:var(--muted);font-size:0.82rem">Maps IP address → MAC address within a LAN</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">BGP</div>
+      <div style="color:var(--muted);font-size:0.82rem">Border Gateway Protocol — used between ISPs (inter-domain)</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">DHCP</div>
+      <div style="color:var(--muted);font-size:0.82rem">Dynamically assigns IP address + config to a client device</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">MPLS</div>
+      <div style="color:var(--muted);font-size:0.82rem">Multiprotocol Label Switching — allows high-speed IP forwarding</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+      <div style="color:var(--accent);font-weight:700;font-size:0.85rem;margin-bottom:0.4rem">IPv4→IPv6</div>
+      <div style="color:var(--muted);font-size:0.82rem">Transition technique = Tunneling (IPv6 datagram inside IPv4 packet)</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Computer Networks Study Hub · Built for 28/30 target · Jan 2025 exam analysis · Study hard! 🚀
+</footer>
+
+</body>
+</html>
