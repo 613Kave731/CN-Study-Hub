@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ CN Exam Blitz — Real Past Exam Questions</title>
+<style>
+:root {
+  --bg:#0f1117; --bg2:#1a1d27; --bg3:#22263a; --border:#2e3248;
+  --text:#e8eaf6; --muted:#8892b0;
+  --accent:#64ffda; --accent2:#7c83fd; --accent3:#f7c948;
+  --accent4:#ff6b6b; --accent5:#c084fc; --green:#69db7c; --orange:#ffa94d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100}
+.nav-back{color:var(--muted);font-size:.85rem;display:flex;align-items:center;gap:6px;transition:color .2s}
+.nav-back:hover{color:var(--accent4)}
+.nav-title{font-weight:700;color:var(--accent4);letter-spacing:.5px}
+.nav-badge{margin-left:auto;background:rgba(255,107,107,.15);border:1px solid var(--accent4);color:var(--accent4);padding:3px 10px;border-radius:20px;font-size:.8rem;font-weight:700}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,rgba(255,107,107,.08) 0%,rgba(124,131,253,.05) 100%);border-bottom:1px solid var(--border);padding:40px 24px 32px;text-align:center}
+.hero h1{font-size:2rem;font-weight:800;background:linear-gradient(90deg,var(--accent4),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.hero-sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.source-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.source-tag{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.25);color:var(--accent4);padding:4px 12px;border-radius:20px;font-size:.78rem}
+
+/* PROGRESS */
+.progress-section{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 24px;position:sticky;top:49px;z-index:90}
+.prog-label{font-size:.85rem;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between}
+.prog-label span{color:var(--accent4);font-weight:700}
+.prog-bar{background:var(--bg3);border-radius:4px;height:8px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent4),var(--orange));border-radius:4px;width:0%;transition:width .4s ease}
+
+/* CHEAT SHEET */
+.section{max-width:900px;margin:0 auto;padding:32px 24px}
+.section-title{font-size:1.25rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';display:inline-block;width:4px;height:1.2em;border-radius:2px}
+.t-cheat .section-title::before{background:var(--accent3)}
+.t-topic1 .section-title::before{background:var(--accent)}
+.t-topic2 .section-title::before{background:var(--accent2)}
+.t-topic3 .section-title::before{background:var(--accent3)}
+.t-topic4 .section-title::before{background:var(--accent4)}
+.t-topic5 .section-title::before{background:var(--green)}
+
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cheat-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;border-left:3px solid var(--accent3)}
+.cheat-q{font-size:.8rem;color:var(--accent3);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.cheat-a{font-size:.95rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.cheat-tip{font-size:.78rem;color:var(--muted)}
+.cheat-tip .trap{color:var(--accent4);font-weight:600}
+
+/* TOPIC BLOCKS */
+.topic-block{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+
+/* QUIZ */
+.quiz-block{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:14px}
+.q-meta{font-size:.8rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-freq{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;background:rgba(255,107,107,.1);color:var(--accent4);border:1px solid rgba(255,107,107,.3)}
+.q-freq.high{background:rgba(255,107,107,.22);border-color:var(--accent4);animation:pulse 2s infinite}
+.missed-badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;background:rgba(255,165,0,.12);color:var(--orange);border:1px solid rgba(255,165,0,.3)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.q-text{font-size:1rem;font-weight:600;margin-bottom:12px;color:var(--text)}
+.select-wrong{display:inline-block;font-size:.78rem;background:rgba(255,107,107,.15);color:var(--accent4);padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;cursor:pointer;transition:all .15s;font-size:.92rem}
+.opt:hover{border-color:var(--accent2);background:rgba(124,131,253,.08)}
+.opt.correct{border-color:var(--green)!important;background:rgba(105,219,124,.12)!important;color:var(--green)!important}
+.opt.wrong{border-color:var(--accent4)!important;background:rgba(255,107,107,.12)!important;color:var(--accent4)!important}
+.explanation{display:none;margin-top:12px;padding:12px;background:rgba(100,255,218,.05);border:1px solid rgba(100,255,218,.15);border-radius:6px;font-size:.88rem;line-height:1.7}
+.explanation.show{display:block}
+.explanation .hl{color:var(--accent);font-weight:700}
+.explanation .trap-word{color:var(--accent4);font-weight:700}
+.memory-trick{display:none;margin-top:8px;padding:8px 12px;background:rgba(247,201,72,.06);border-left:3px solid var(--accent3);border-radius:0 4px 4px 0;font-size:.82rem;color:var(--accent3)}
+.memory-trick.show{display:block}
+
+/* SCORE */
+.score-section{max-width:900px;margin:0 auto;padding:32px 24px}
+.score-card{background:var(--bg2);border:1px solid rgba(255,107,107,.3);border-radius:16px;padding:32px;text-align:center}
+.score-val{font-size:3rem;font-weight:900;background:linear-gradient(90deg,var(--accent4),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.score-msg{color:var(--muted);margin:12px 0 24px;font-size:1rem}
+.score-msg span{color:var(--text);font-weight:600}
+.btn-reset{background:var(--accent4);color:#0f1117;border:none;padding:12px 32px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-reset:hover{opacity:.85}
+.btn-back{display:inline-block;margin-top:12px;color:var(--muted);font-size:.9rem;text-decoration:underline}
+
+/* DIVIDER */
+.topic-divider{display:flex;align-items:center;gap:12px;margin:32px 0 0;max-width:900px;margin-left:auto;margin-right:auto;padding:0 24px}
+.topic-divider-line{flex:1;height:1px;background:var(--border)}
+.topic-divider-label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+
+/* FOOTER */
+footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);margin-top:40px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-back" href="index.html">← Hub</a>
+  <div class="nav-title">⚡ Exam Blitz</div>
+  <div class="nav-badge" id="nav-count">35 Real Qs</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>⚡ Real Exam Question Blitz</h1>
+  <p class="hero-sub">Every question from UniMe CN past exams — click-to-reveal, scored, with HOT repeats marked</p>
+  <div class="source-tags">
+    <span class="source-tag">📄 Computer Networks Exam — Jan 2025</span>
+    <span class="source-tag">📄 Dec 2024 Exam (CamScanner)</span>
+    <span class="source-tag">📚 CN Cheatsheet Reference</span>
+    <span class="source-tag">🔥 HOT = appears in 2+ exams</span>
+  </div>
+</div>
+
+<!-- PROGRESS BAR -->
+<div class="progress-section">
+  <div class="prog-label">
+    <span>Progress</span>
+    <span id="prog-text">0 / 35 answered</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+</div>
+
+<!-- ═══════════ CHEAT SHEET ═══════════ -->
+<div class="section t-cheat">
+  <div class="section-title" style="color:var(--accent3)">⚡ Instant Recall Cheat Sheet — Memorize These First</div>
+  <div class="cheat-grid">
+
+    <div class="cheat-item">
+      <div class="cheat-q">Forwarding vs Routing</div>
+      <div class="cheat-a">Forward = move packet to output port · Route = compute the path</div>
+      <div class="cheat-tip">Forwarding is the data plane action; routing is the control plane decision.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">TCP Sequence Number</div>
+      <div class="cheat-a">Byte-stream number of the FIRST byte in the segment's data</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> NOT a segment ID, NOT error value, NOT consecutive ACK count.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">socket.accept() vs socket.sendto()</div>
+      <div class="cheat-a">accept() = server accepts a client connection · sendto(data, addr) = sends UDP data</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> socket.sendto() takes (data, address) — both args. accept() takes no args.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">REST CRUD → HTTP Methods</div>
+      <div class="cheat-a">POST=Create · GET=Read · PUT=Update · DELETE=Delete</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> Update = PUT (not POST). POST = Create new resource.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">Broadcast Types</div>
+      <div class="cheat-a">Limited = 255.255.255.255 (stays local) · Direct = to ALL hosts in a specific OTHER network</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> 255.255.255.255 is LIMITED, not directed. Directed goes cross-network.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">BGP Attributes</div>
+      <div class="cheat-a">NEXT-HOP = gateway IP for forwarding · LOCAL-PREF = prefer routes within AS · AS-PATH = loop detection</div>
+      <div class="cheat-tip">For "which router in AS for forwarding" → answer is NEXT-HOP.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">Queue Buffer Full → ?</div>
+      <div class="cheat-a">Packet is DROPPED (tail-drop policy)</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> "Dropped" = router action. "Lost" = consequence. Exam answer = dropped.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">CSMA = Which MAC class?</div>
+      <div class="cheat-a">CSMA/CD = Random Access (NOT Channel Partitioning!)</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> TDMA/FDM = Channel Partitioning. Token/Polling = Taking Turns. CSMA = Random.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">IPv6 Header Facts</div>
+      <div class="cheat-a">128-bit addresses · 40-byte FIXED header · No checksum · No fragmentation fields</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> "No checksum" and fixed size are key IPv6 improvements.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">ARP Table</div>
+      <div class="cheat-a">Maps IP address → MAC address (on same LAN)</div>
+      <div class="cheat-tip"><span class="trap">Trap:</span> ARP is IP→MAC, not MAC→IP. For different subnet, send to router's MAC.</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">TCP Flow Control</div>
+      <div class="cheat-a">Controlled via Receive Window (rwnd) field in TCP header</div>
+      <div class="cheat-tip">Prevents sender from overwhelming receiver's buffer. ≠ congestion control (cwnd).</div>
+    </div>
+
+    <div class="cheat-item">
+      <div class="cheat-q">Hierarchical Addressing Benefit</div>
+      <div class="cheat-a">Reduces routing table size via route aggregation (CIDR)</div>
+      <div class="cheat-tip">Also speeds lookup. NOT about encryption or transmission speed.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ TOPIC 1: FORWARDING / ROUTING / BGP / SDN ═══════════ -->
+<div class="topic-divider">
+  <div class="topic-divider-line"></div>
+  <div class="topic-divider-label">Topic 1 — Forwarding · Routing · BGP · SDN</div>
+  <div class="topic-divider-line"></div>
+</div>
+
+<div class="section t-topic1">
+  <div class="section-title" style="color:var(--accent)">📡 Forwarding, Routing, BGP & SDN</div>
+  <div class="topic-block">
+
+    <!-- Q t1q1 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q3 <span class="q-freq">Routing vs Forwarding</span></div>
+      <div class="q-text">One of the network layer functions is <strong>forwarding</strong>, which is how ___.</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t1q1')">a. check the presence of bit errors within a segment</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q1')">b. determine good path taken by packets from source to destination</div>
+        <div class="opt" onclick="answer(this,'correct','t1q1')">c. move packets from router's input to appropriate router output</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q1')">d. aggregate routers into regions</div>
+      </div>
+      <div class="explanation" id="exp-t1q1">
+        <strong>Answer: c — Move packets from router's input to appropriate router output.</strong><br>
+        <span class="hl">Forwarding</span> is a data-plane operation: the router looks up the destination in its forwarding table and moves the packet to the correct output port. It's a fast, per-packet action.<br>
+        Option b is <span class="trap-word">routing</span> (control-plane: computing the path). Option a is error checking (transport layer). Option d is AS aggregation.
+      </div>
+      <div class="memory-trick show">🧠 Forward = Fast physical move. Route = compute the Road.</div>
+    </div>
+
+    <!-- Q t1q2 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q22 <span class="q-freq">Routing vs Forwarding</span></div>
+      <div class="q-text">One of the network layer functions is <strong>routing</strong>, which is how ___.</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t1q2')">a. check the presence of bit errors within a segment</div>
+        <div class="opt" onclick="answer(this,'correct','t1q2')">b. determine good path taken by packets from source to destination</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q2')">c. move packets from router's input to appropriate router output</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q2')">d. aggregate routers into regions</div>
+      </div>
+      <div class="explanation" id="exp-t1q2">
+        <strong>Answer: b — Determine good path taken by packets from source to destination.</strong><br>
+        <span class="hl">Routing</span> is a control-plane operation using algorithms (Dijkstra / Bellman-Ford) to compute the best path. Option c is forwarding (data plane). These two always appear together — know which is which!
+      </div>
+    </div>
+
+    <!-- Q t1q3 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q10 <span class="q-freq high">🔥 HOT · BGP</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">In BGP, which attribute identifies the router within an AS for forwarding the packet to the destination?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t1q3')">a. COMMUNITY</div>
+        <div class="opt" onclick="answer(this,'correct','t1q3')">b. NEXT-HOP</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q3')">c. LOCAL-PREF</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q3')">d. AS-PATH</div>
+      </div>
+      <div class="explanation" id="exp-t1q3">
+        <strong>Answer: b — NEXT-HOP.</strong><br>
+        <span class="hl">NEXT-HOP</span> is the IP address of the border router gateway that should be used to reach a given destination. It literally tells the AS "which router to hand this to next."<br>
+        <span class="trap-word">LOCAL-PREF</span> = prefer routes inside the AS (higher = prefer) · <span class="trap-word">AS-PATH</span> = list of ASes traversed (loop detection + path length) · <span class="trap-word">COMMUNITY</span> = policy tags for route filtering.
+      </div>
+      <div class="memory-trick show">🧠 NEXT-HOP = "who is next?" (the specific router IP). LOCAL-PREF = "how much do I prefer this?" (a number).</div>
+    </div>
+
+    <!-- Q t1q4 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q7 + Dec 2024 <span class="q-freq high">🔥 HOT · MPLS</span></div>
+      <div class="q-text">What is one key benefit of using MPLS (Multiprotocol Label Switching)?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t1q4')">a. It allows high-speed IP forwarding</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q4')">b. It ensures complete error correction</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q4')">c. It simplifies the physical layer</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q4')">d. It eliminates the need for MAC addresses</div>
+      </div>
+      <div class="explanation" id="exp-t1q4">
+        <strong>Answer: a — High-speed IP forwarding.</strong><br>
+        <span class="hl">MPLS</span> uses 20-bit labels (instead of IP longest-prefix match) for switching — this is much faster. MPLS also supports traffic engineering and VPNs. MPLS header = Label(20) + Exp(3) + S(1) + TTL(8).
+      </div>
+    </div>
+
+    <!-- Q t1q5 -->
+    <div class="quiz-block">
+      <div class="q-meta">Dec 2024 <span class="q-freq">BGP / Hot Potato</span></div>
+      <div class="q-text">What is "hot potato routing"?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t1q5')">a. A common error in network configuration</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q5')">b. A technique to reduce latency by caching data</div>
+        <div class="opt" onclick="answer(this,'wrong','t1q5')">c. A high-performance routing algorithm for large networks</div>
+        <div class="opt" onclick="answer(this,'correct','t1q5')">d. A routing strategy that forwards packets to the nearest AS exit point to minimize intra-AS cost</div>
+      </div>
+      <div class="explanation" id="exp-t1q5">
+        <strong>Answer: d — Minimize intra-AS cost to reach nearest exit.</strong><br>
+        <span class="hl">Hot potato routing</span>: Get rid of the packet as quickly as possible — route it to the closest border router (gateway) that can forward it to the destination, minimizing internal AS path cost. It's selfish (ignores inter-AS costs after exit).
+      </div>
+      <div class="memory-trick show">🧠 Hot potato = "throw it away fast!" = pick the closest exit from your AS, don't care what happens after.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ TOPIC 2: HTTP / REST / SOCKETS / EMAIL ═══════════ -->
+<div class="topic-divider">
+  <div class="topic-divider-line"></div>
+  <div class="topic-divider-label">Topic 2 — HTTP · REST · Sockets · Email</div>
+  <div class="topic-divider-line"></div>
+</div>
+
+<div class="section t-topic2">
+  <div class="section-title" style="color:var(--accent2)">🌐 HTTP, REST API, Sockets & Email Protocols</div>
+  <div class="topic-block">
+
+    <!-- Q t2q1 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q6 <span class="q-freq">Client-Server</span></div>
+      <div class="q-text">What is true when talking about <strong>client-server</strong> architecture?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t2q1')">a. Computers have the same role at the same time</div>
+        <div class="opt" onclick="answer(this,'correct','t2q1')">b. Computers provide resources and offer services to other computers</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q1')">c. All computers are intermittently connected and change IP addresses</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q1')">d. This is the basis of file-sharing</div>
+      </div>
+      <div class="explanation" id="exp-t2q1">
+        <strong>Answer: b — Servers provide resources and offer services.</strong><br>
+        In <span class="hl">client-server</span>, the server has a permanent IP and always-on hosting; clients request services. Option c describes <span class="trap-word">P2P</span> (intermittently connected, dynamic IPs). Option d (file-sharing) = P2P characteristic.
+      </div>
+    </div>
+
+    <!-- Q t2q2 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q8 <span class="q-freq high">🔥 HOT · REST</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">Which HTTP method should be used to <strong>update</strong> resources using RESTful web service?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t2q2')">a. DELETE</div>
+        <div class="opt" onclick="answer(this,'correct','t2q2')">b. PUT</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q2')">c. GET</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q2')">d. POST</div>
+      </div>
+      <div class="explanation" id="exp-t2q2">
+        <strong>Answer: b — PUT for Update.</strong><br>
+        REST CRUD mapping: <span class="hl">POST=Create</span> · <span class="hl">GET=Read</span> · <span class="hl">PUT=Update</span> · <span class="hl">DELETE=Delete</span>.<br>
+        <span class="trap-word">POST ≠ Update!</span> POST creates a new resource. PUT replaces/updates an existing one. This is the most common trap.
+      </div>
+      <div class="memory-trick show">🧠 CRUD → POST-GET-PUT-DELETE → Create-Read-Update-Delete. "PUT it back where it was" = update existing.</div>
+    </div>
+
+    <!-- Q t2q3 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q16 <span class="q-freq">HTTP Status Codes</span></div>
+      <div class="q-text">What is the status code used in an HTTP response when the <strong>request was not understood</strong> by the server?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t2q3')">a. 400 Bad Request</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q3')">b. 404 Not Found</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q3')">c. 200 OK</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q3')">d. 301 Moved Permanently</div>
+      </div>
+      <div class="explanation" id="exp-t2q3">
+        <strong>Answer: a — 400 Bad Request.</strong><br>
+        <span class="hl">400</span> = server couldn't understand the request (malformed syntax). <span class="trap-word">404</span> = resource not found (server understood, but can't find it). <span class="trap-word">200</span> = OK. <span class="trap-word">301</span> = redirect.
+      </div>
+    </div>
+
+    <!-- Q t2q4 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q24 <span class="q-freq">HTTP Status Codes</span></div>
+      <div class="q-text">What is the status code used when the <strong>request document was not found</strong> on the server?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t2q4')">a. 404 Not Found</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q4')">b. 400 Bad Request</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q4')">c. 200 OK</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q4')">d. 505 HTTP Version Not Supported</div>
+      </div>
+      <div class="explanation" id="exp-t2q4">
+        <strong>Answer: a — 404 Not Found.</strong><br>
+        <span class="hl">404</span>: Server understood the request but the resource doesn't exist at that URL. 400 = bad request format. Know the key codes: 200(OK), 301(redirect), 400(bad req), 404(not found), 505(HTTP version).
+      </div>
+    </div>
+
+    <!-- Q t2q5 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q20 <span class="q-freq">Email Protocols</span></div>
+      <div class="q-text">Which application layer protocol is used to support <strong>electronic mail sending</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t2q5')">a. SMTP</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q5')">b. UDP</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q5')">c. IP</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q5')">d. TCP</div>
+      </div>
+      <div class="explanation" id="exp-t2q5">
+        <strong>Answer: a — SMTP (Simple Mail Transfer Protocol).</strong><br>
+        <span class="hl">SMTP</span> (port 25, TCP) pushes mail between servers. <span class="trap-word">IMAP/POP3</span> pull mail to client. UDP/IP are transport/network layer, not application protocols.
+      </div>
+    </div>
+
+    <!-- Q t2q6 -->
+    <div class="quiz-block">
+      <div class="q-meta">Dec 2024 <span class="q-freq">Email Protocols</span></div>
+      <div class="q-text">What is the Application layer protocol used when a user wants to <strong>download an email from mailbox</strong> with folder management?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t2q6')">a. HTTP</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q6')">b. SMTP</div>
+        <div class="opt" onclick="answer(this,'correct','t2q6')">c. IMAP</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q6')">d. POP3</div>
+      </div>
+      <div class="explanation" id="exp-t2q6">
+        <strong>Answer: c — IMAP (Internet Message Access Protocol).</strong><br>
+        <span class="hl">IMAP</span> = pull email with server-side folder management (modern). <span class="trap-word">POP3</span> = pull email but downloads and deletes from server (older). <span class="trap-word">SMTP</span> = push (sending only). For "mailbox with folder management" = IMAP.
+      </div>
+    </div>
+
+    <!-- Q t2q7 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q27 + Dec 2024 <span class="q-freq high">🔥 HOT · Sockets</span></div>
+      <div class="q-text">Which method of the socket module allows a <strong>server socket to accept requests</strong> from a client socket?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t2q7')">a. socket.accept()</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q7')">b. accept.socket()</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q7')">c. socket.sendto(address)</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q7')">d. socket.acceptsocket</div>
+      </div>
+      <div class="explanation" id="exp-t2q7">
+        <strong>Answer: a — socket.accept()</strong><br>
+        <span class="hl">socket.accept()</span> blocks until a client connects, then returns a new socket and client address.<br>
+        <span class="trap-word">socket.sendto(data, address)</span> is for UDP — it takes TWO arguments (data AND address). The exam has tested mixing these up.
+      </div>
+      <div class="memory-trick show">🧠 accept() = "I accept your connection!" (server waits). sendto(data, addr) = "send THIS to THERE" (UDP only, needs both args).</div>
+    </div>
+
+    <!-- Q t2q8 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q21 + Dec 2024 <span class="q-freq high">🔥 HOT · DASH Streaming</span></div>
+      <div class="q-text">Dynamic Adaptive Streaming over HTTP (DASH) — match each component to its role:</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t2q8')">a. Server periodically estimates bandwidth · Client divides video into chunks · Client encodes at multiple rates</div>
+        <div class="opt" onclick="answer(this,'correct','t2q8')">b. Client periodically estimates bandwidth · Server divides video into chunks · Server encodes each chunk at multiple rates</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q8')">c. Client divides video into chunks · Server estimates bandwidth · Client encodes at multiple rates</div>
+        <div class="opt" onclick="answer(this,'wrong','t2q8')">d. Both server and client equally share all roles</div>
+      </div>
+      <div class="explanation" id="exp-t2q8">
+        <strong>Answer: b — Client estimates bandwidth; Server prepares chunks at multiple bitrates.</strong><br>
+        In <span class="hl">DASH</span>: <strong>Server</strong> = divides video into chunks + encodes each at multiple bitrates + provides manifest file. <strong>Client</strong> = periodically estimates server-to-client bandwidth + selects max bitrate that fits current bandwidth + can switch rates mid-stream.
+      </div>
+      <div class="memory-trick show">🧠 DASH: Server does the prep work (chunks + encode), Client does the smart selection (bandwidth estimate + pick best rate).</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ TOPIC 3: NETWORK LAYER / IP / BROADCAST ═══════════ -->
+<div class="topic-divider">
+  <div class="topic-divider-line"></div>
+  <div class="topic-divider-label">Topic 3 — Network Layer · IP Addressing · Broadcast · IPv6</div>
+  <div class="topic-divider-line"></div>
+</div>
+
+<div class="section t-topic3">
+  <div class="section-title" style="color:var(--accent3)">🗺️ Network Layer, IP, NAT, Broadcast & IPv6</div>
+  <div class="topic-block">
+
+    <!-- Q t3q1 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q1 <span class="q-freq">LAN/MAN/WAN</span></div>
+      <div class="q-text">The ___ connects two or more computers that are apart but reside in the same or different <strong>cities</strong>.</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q1')">a. WAN</div>
+        <div class="opt" onclick="answer(this,'correct','t3q1')">b. MAN</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q1')">c. ISP</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q1')">d. LAN</div>
+      </div>
+      <div class="explanation" id="exp-t3q1">
+        <strong>Answer: b — MAN (Metropolitan Area Network).</strong><br>
+        <span class="hl">LAN</span> = same building/room · <span class="hl">MAN</span> = city/metropolitan area · <span class="hl">WAN</span> = countries/continents. Key: "metropolitan" = cities.
+      </div>
+    </div>
+
+    <!-- Q t3q2 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q2 <span class="q-freq high">🔥 HOT · Broadcast</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">What is true when talking about <strong>direct limited broadcast</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q2')">a. One/more senders and one/more recipients participate in data transfer</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q2')">b. Useful when a device in one network wants to transfer to all devices over the OTHER network</div>
+        <div class="opt" onclick="answer(this,'correct','t3q2')">c. It appends 255.255.255.255 in the destination address — reserved for single sender to all recipients on local network</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q2')">d. Useful when there is participation of single sender and single recipient</div>
+      </div>
+      <div class="explanation" id="exp-t3q2">
+        <strong>Answer: c — 255.255.255.255 destination, single sender to all local recipients.</strong><br>
+        <span class="hl">Limited broadcast</span> (255.255.255.255): reaches all hosts on the LOCAL network only — routers do NOT forward it.<br>
+        <span class="trap-word">Option b</span> describes <strong>directed (direct) broadcast</strong> — sending to all hosts in a DIFFERENT specific network. These two types are always confused on the exam!
+      </div>
+      <div class="memory-trick show">🧠 LIMITED = 255.255.255.255 = stays LIMITED to your local network. DIRECTED = has a specific network address = goes DIRECTLY to another network.</div>
+    </div>
+
+    <!-- Q t3q3 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q29 <span class="q-freq high">🔥 HOT · Broadcast</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">What is true when talking about <strong>direct broadcast</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q3')">a. It appends 255.255.255.255 in the destination address of the datagram header</div>
+        <div class="opt" onclick="answer(this,'correct','t3q3')">b. This is useful when a device in one network wants to transfer packet stream to all the devices over the OTHER network</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q3')">c. One/more senders and one/more recipients participate in data transfer</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q3')">d. Single sender and single recipient participate</div>
+      </div>
+      <div class="explanation" id="exp-t3q3">
+        <strong>Answer: b — Sends to all devices in a specific OTHER network.</strong><br>
+        <span class="hl">Direct (Directed) broadcast</span>: Uses the network's broadcast address (e.g., 192.168.1.255) to reach ALL hosts in a specific remote network. <span class="trap-word">Option a (255.255.255.255)</span> = limited broadcast (local only). The exam tests this distinction repeatedly!
+      </div>
+    </div>
+
+    <!-- Q t3q4 -->
+    <div class="quiz-block">
+      <div class="q-meta">Dec 2024 <span class="q-freq">Multicast</span></div>
+      <div class="q-text">What is true when talking about <strong>multicast</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q4')">a. It appends 255.255.255.255 in the destination address</div>
+        <div class="opt" onclick="answer(this,'correct','t3q4')">b. One/more senders and one/more recipients participate in data transfer traffic</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q4')">c. Useful when single sender wants to reach single recipient</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q4')">d. Useful when a device wants to send to ALL devices in another network</div>
+      </div>
+      <div class="explanation" id="exp-t3q4">
+        <strong>Answer: b — One/more senders, one/more specific recipients (group).</strong><br>
+        <span class="hl">Multicast</span>: One sender → specific group of recipients (e.g., 224.x.x.x range). Not all hosts like broadcast, not just one like unicast.<br>
+        Summary: <strong>Unicast</strong>=1→1, <strong>Multicast</strong>=1→group, <strong>Broadcast</strong>=1→all.
+      </div>
+    </div>
+
+    <!-- Q t3q5 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q15 <span class="q-freq">IP Addressing</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">What is the benefit of <strong>hierarchical addressing</strong> in IP networks?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q5')">a. Increases security</div>
+        <div class="opt" onclick="answer(this,'correct','t3q5')">b. Reduces routing table size</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q5')">c. Supports encryption at all levels</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q5')">d. Ensures faster data transmission</div>
+      </div>
+      <div class="explanation" id="exp-t3q5">
+        <strong>Answer: b — Reduces routing table size.</strong><br>
+        <span class="hl">Hierarchical addressing</span> (CIDR) allows route aggregation: a single routing entry can cover many IP addresses. This shrinks routing tables dramatically (scalability). It does NOT inherently add security or encryption.
+      </div>
+    </div>
+
+    <!-- Q t3q6 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q23 <span class="q-freq">IPv6</span></div>
+      <div class="q-text">How does IPv6 address the limitations of IPv4?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q6')">a. By using 64-bit addresses</div>
+        <div class="opt" onclick="answer(this,'correct','t3q6')">b. By introducing a 128-bit address space</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q6')">c. By supporting NAT traversal</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q6')">d. By encrypting all datagrams</div>
+      </div>
+      <div class="explanation" id="exp-t3q6">
+        <strong>Answer: b — 128-bit address space.</strong><br>
+        <span class="hl">IPv6</span>: 128-bit addresses (vs 32-bit IPv4) = 2¹²⁸ possible addresses. Also: 40-byte fixed header, no checksum, no fragmentation at routers, new flow label field. <span class="trap-word">64-bit</span> (option a) is wrong — that's half of 128.
+      </div>
+    </div>
+
+    <!-- Q t3q7 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q25 <span class="q-freq">IP Datagram</span></div>
+      <div class="q-text">One of the IP datagram header fields is TTL (Time to Live). Which statement best explains its need?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t3q7')">a. It can be used to prevent packet looping</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q7')">b. It can be used to optimize throughput</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q7')">c. It can be used to reduce delays</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q7')">d. It can be used to prioritize packets</div>
+      </div>
+      <div class="explanation" id="exp-t3q7">
+        <strong>Answer: a — Prevent packet looping.</strong><br>
+        <span class="hl">TTL</span>: Each router decrements TTL by 1. When TTL=0, the packet is dropped and an ICMP "TTL expired" is sent back (traceroute uses this). This prevents infinite loops in case of routing errors.
+      </div>
+    </div>
+
+    <!-- Q t3q8 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q11 <span class="q-freq high">🔥 HOT · Queuing</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">When the queue buffer fills up, the packet is ___.</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t3q8')">a. lost</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q8')">b. queued</div>
+        <div class="opt" onclick="answer(this,'correct','t3q8')">c. dropped</div>
+        <div class="opt" onclick="answer(this,'wrong','t3q8')">d. routed</div>
+      </div>
+      <div class="explanation" id="exp-t3q8">
+        <strong>Answer: c — Dropped.</strong><br>
+        When the buffer is full, the router <span class="hl">drops</span> the incoming packet (tail-drop policy). "Lost" (option a) is what happens FROM the sender's perspective as a consequence — but the router's action is to <em>drop</em> it. The exam expects the technical term: <strong>dropped</strong>.
+      </div>
+      <div class="memory-trick show">🧠 Router DROPS (active verb). The packet IS lost (consequence). Answer = dropped = what the router DOES.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ TOPIC 4: TRANSPORT LAYER / TCP / UDP ═══════════ -->
+<div class="topic-divider">
+  <div class="topic-divider-line"></div>
+  <div class="topic-divider-label">Topic 4 — Transport Layer · TCP · UDP</div>
+  <div class="topic-divider-line"></div>
+</div>
+
+<div class="section t-topic4">
+  <div class="section-title" style="color:var(--accent4)">🚀 Transport Layer: TCP vs UDP</div>
+  <div class="topic-block">
+
+    <!-- Q t4q1 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q5 <span class="q-freq">TCP vs UDP</span></div>
+      <div class="q-text">What is the difference between the TCP and UDP protocols?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t4q1')">a. TCP is compatible with Python, while UDP is not</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q1')">b. There are no differences</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q1')">c. TCP is NOT connection-oriented, while UDP is</div>
+        <div class="opt" onclick="answer(this,'correct','t4q1')">d. TCP is connection-oriented, while UDP is not</div>
+      </div>
+      <div class="explanation" id="exp-t4q1">
+        <strong>Answer: d — TCP is connection-oriented, UDP is not.</strong><br>
+        <span class="hl">TCP</span>: reliable, ordered, connection-oriented (3-way handshake), congestion/flow control. <span class="hl">UDP</span>: unreliable, connectionless, no handshake, best-effort. <span class="trap-word">Option c reverses them</span> — classic trap!
+      </div>
+    </div>
+
+    <!-- Q t4q2 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q9 + Dec 2024 <span class="q-freq high">🔥 HOT · TCP</span> <span class="missed-badge">⚠ Commonly Missed</span></div>
+      <div class="q-text">What is the TCP <strong>sequence number</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t4q2')">a. Segment's ID</div>
+        <div class="opt" onclick="answer(this,'correct','t4q2')">b. Byte-stream number of the first byte in the segment's data</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q2')">c. A value that identifies an error</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q2')">d. Number of consecutive ACKs</div>
+      </div>
+      <div class="explanation" id="exp-t4q2">
+        <strong>Answer: b — Byte-stream number of the first byte in the segment's data.</strong><br>
+        TCP numbers bytes, not segments. The <span class="hl">sequence number</span> is the byte-stream position of the first byte in this segment. If segment 1 starts at byte 0 and has 100 bytes, segment 2's seq number = 100.<br>
+        <span class="trap-word">ACK number</span> = next expected byte (cumulative). <span class="trap-word">Segment ID</span> doesn't exist in TCP.
+      </div>
+      <div class="memory-trick show">🧠 Seq# = "I'm starting at byte #X". ACK# = "I've received up to X-1, send me X next." Both count bytes, not segments.</div>
+    </div>
+
+    <!-- Q t4q3 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q12 <span class="q-freq">TCP Flow Control</span></div>
+      <div class="q-text">Which field in a TCP header is used for <strong>flow control</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t4q3')">a. Sequence number</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q3')">b. Checksum</div>
+        <div class="opt" onclick="answer(this,'correct','t4q3')">c. Receive window</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q3')">d. Acknowledgment number</div>
+      </div>
+      <div class="explanation" id="exp-t4q3">
+        <strong>Answer: c — Receive window (rwnd).</strong><br>
+        The <span class="hl">receive window</span> field tells the sender how much buffer space the receiver has available. Sender limits: <code>LastByteSent - LastByteAcked ≤ rwnd</code>. This prevents the sender from overwhelming the receiver. <span class="trap-word">Congestion control uses cwnd</span> — different field, not in the header directly.
+      </div>
+    </div>
+
+    <!-- Q t4q4 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q13 + Dec 2024 <span class="q-freq high">🔥 HOT · UDP</span></div>
+      <div class="q-text">What is true when talking about <strong>UDP (User Datagram Protocol)</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t4q4')">a. It does not suffer from out-of-order delivery</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q4')">b. The source port field is 32 bits long</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q4')">c. It is a layer 2 protocol</div>
+        <div class="opt" onclick="answer(this,'correct','t4q4')">d. It is a connectionless protocol</div>
+      </div>
+      <div class="explanation" id="exp-t4q4">
+        <strong>Answer: d — Connectionless protocol.</strong><br>
+        <span class="hl">UDP</span>: No handshake, no connection state, no reliability, no ordering guarantees. Fast but best-effort. UDP source port = 16 bits (not 32). UDP IS a layer 4 (transport) protocol, not layer 2. Out-of-order IS a risk with UDP (no reordering).
+      </div>
+    </div>
+
+    <!-- Q t4q5 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q18 <span class="q-freq">TCP Reliability</span></div>
+      <div class="q-text">What happens if a TCP segment is <strong>lost</strong> during transmission?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'correct','t4q5')">a. The sender retransmits after a timeout or receiving duplicate ACKs</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q5')">b. The sender stops the connection</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q5')">c. The segment is permanently lost</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q5')">d. The receiver requests retransmission via NAK</div>
+      </div>
+      <div class="explanation" id="exp-t4q5">
+        <strong>Answer: a — Retransmit after timeout OR 3 duplicate ACKs.</strong><br>
+        TCP uses <span class="hl">two triggers for retransmission</span>: (1) timeout (timer expires waiting for ACK) or (2) 3 duplicate ACKs = Fast Retransmit. <span class="trap-word">NAK</span> (option d) doesn't exist in TCP — it uses cumulative ACKs, not negative acknowledgments.
+      </div>
+    </div>
+
+    <!-- Q t4q6 -->
+    <div class="quiz-block">
+      <div class="q-meta">Dec 2024 <span class="q-freq high">🔥 HOT · UDP Checksum</span></div>
+      <div class="q-text">What is the function of the <strong>checksum field in a UDP segment</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t4q6')">a. To provide sequence numbers for ordering</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q6')">b. To establish a connection before data transfer</div>
+        <div class="opt" onclick="answer(this,'correct','t4q6')">c. To detect errors in the transmitted segment</div>
+        <div class="opt" onclick="answer(this,'wrong','t4q6')">d. To ensure proper reordering of segments</div>
+      </div>
+      <div class="explanation" id="exp-t4q6">
+        <strong>Answer: c — Detect errors in the transmitted segment.</strong><br>
+        UDP checksum = 16-bit 1's complement sum of the segment — used only to <span class="hl">detect errors</span>, NOT to correct them or order packets. If an error is detected, UDP simply discards the segment (no recovery). Sequence numbers and reordering = TCP only.
+      </div>
+      <div class="memory-trick show">🧠 UDP: DEtect errors (checksum). TCP: Detect AND recover. UDP is like a smoke alarm — detects fire, doesn't fight it.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ TOPIC 5: LINK LAYER / OSI / MAC PROTOCOLS ═══════════ -->
+<div class="topic-divider">
+  <div class="topic-divider-line"></div>
+  <div class="topic-divider-label">Topic 5 — Link Layer · MAC Protocols · OSI Model</div>
+  <div class="topic-divider-line"></div>
+</div>
+
+<div class="section t-topic5">
+  <div class="section-title" style="color:var(--green)">🔗 Link Layer, MAC Protocols & OSI Stack</div>
+  <div class="topic-block">
+
+    <!-- Q t5q1 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q4 <span class="q-freq">MAC vs IP</span></div>
+      <div class="q-text">What is a key difference between <strong>MAC and IP addresses</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q1')">a. Both are used only for routing</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q1')">b. MAC addresses are assigned by ISPs, IP addresses are set by manufacturers</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q1')">c. MAC addresses are 32 bits long, IP addresses are 48 bits long</div>
+        <div class="opt" onclick="answer(this,'correct','t5q1')">d. MAC addresses are unique to a device, IP addresses depend on location</div>
+      </div>
+      <div class="explanation" id="exp-t5q1">
+        <strong>Answer: d — MAC unique to device, IP depends on location.</strong><br>
+        <span class="hl">MAC</span>: 48-bit (6 bytes), burned into NIC by manufacturer, flat addressing, globally unique. <span class="hl">IP</span>: 32-bit (IPv4), assigned by ISP/DHCP, hierarchical, location-dependent. Option c reverses the bit sizes!
+      </div>
+    </div>
+
+    <!-- Q t5q2 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q14 <span class="q-freq">CSMA/CD</span></div>
+      <div class="q-text">What is a key advantage of using CSMA/CD in Ethernet networks?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q2')">a. It enables centralized control of the network</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q2')">b. It allows simultaneous full-duplex communication</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q2')">c. No collisions occur</div>
+        <div class="opt" onclick="answer(this,'correct','t5q2')">d. It reduces the time wasted by collisions</div>
+      </div>
+      <div class="explanation" id="exp-t5q2">
+        <strong>Answer: d — Reduces time wasted by collisions.</strong><br>
+        <span class="hl">CSMA/CD</span>: Carrier Sense (listen before talk) + Collision Detection (abort immediately if collision detected) → binary exponential backoff. Collisions CAN still occur (option c is false). CSMA/CD is for half-duplex shared medium (NOT full-duplex).
+      </div>
+    </div>
+
+    <!-- Q t5q3 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q17 <span class="q-freq">Duplex Modes</span></div>
+      <div class="q-text">What is true when talking about <strong>simplex mode</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q3')">a. The capacity of the channel must be divided between the two directions</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q3')">b. Used when there is no need for communication in both directions at the same time</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q3')">c. Signals in both directions share the capacity of the link</div>
+        <div class="opt" onclick="answer(this,'correct','t5q3')">d. Only one of the two devices can transmit, the other can only receive</div>
+      </div>
+      <div class="explanation" id="exp-t5q3">
+        <strong>Answer: d — One transmits only, other receives only.</strong><br>
+        <span class="hl">Simplex</span>: Unidirectional only (e.g., TV broadcast, keyboard). <span class="trap-word">Half-duplex</span>: Both can transmit but NOT simultaneously (e.g., walkie-talkie, Ethernet with CSMA). <span class="trap-word">Full-duplex</span>: Both can transmit simultaneously (e.g., phone call).
+      </div>
+    </div>
+
+    <!-- Q t5q4 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q19 + Dec 2024 <span class="q-freq high">🔥 HOT · ARP</span></div>
+      <div class="q-text">What is the function of the <strong>ARP table</strong> in a host?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q4')">a. To configure the physical layer</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q4')">b. To manage routing across subnets</div>
+        <div class="opt" onclick="answer(this,'correct','t5q4')">c. To store a mapping of IP addresses to MAC addresses</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q4')">d. To map MAC addresses to VLANs</div>
+      </div>
+      <div class="explanation" id="exp-t5q4">
+        <strong>Answer: c — Maps IP addresses → MAC addresses.</strong><br>
+        <span class="hl">ARP</span> (Address Resolution Protocol): When a host knows the destination IP but needs the MAC address to build the frame, it broadcasts an ARP query. The owner replies with their MAC. Result cached in ARP table (TTL ~20 min). ARP is <strong>IP → MAC</strong>, not the reverse.
+      </div>
+    </div>
+
+    <!-- Q t5q5 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q26 + Dec 2024 <span class="q-freq high">🔥 HOT · Error Detection</span></div>
+      <div class="q-text">Which technique is commonly used for <strong>error detection</strong> in network communication?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q5')">a. VLAN tagging</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q5')">b. Address Resolution Protocol</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q5')">c. Token passing</div>
+        <div class="opt" onclick="answer(this,'correct','t5q5')">d. Cyclic Redundancy Check (CRC)</div>
+      </div>
+      <div class="explanation" id="exp-t5q5">
+        <strong>Answer: d — CRC (Cyclic Redundancy Check).</strong><br>
+        <span class="hl">CRC</span>: Hardware-level error detection used in Ethernet (CRC-32). Divides data bits by generator polynomial G; remainder R is the check bits. Can detect all burst errors of length ≤ r bits. ARP = address resolution, not error detection. Token passing = MAC access control.
+      </div>
+    </div>
+
+    <!-- Q t5q6 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q28 <span class="q-freq">OSI Stack</span></div>
+      <div class="q-text">Considering the ISO/OSI stack, what is the layer number of the <strong>physical layer</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q6')">a. 4</div>
+        <div class="opt" onclick="answer(this,'correct','t5q6')">b. 1</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q6')">c. 3</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q6')">d. 2</div>
+      </div>
+      <div class="explanation" id="exp-t5q6">
+        <strong>Answer: b — Layer 1.</strong><br>
+        OSI 7 layers: <span class="hl">7=App · 6=Pres · 5=Ses · 4=Trans · 3=Net · 2=Link · 1=Phys</span><br>
+        Devices: Hub=L1, Switch=L2, Router=L3. Physical layer deals with bits and physical medium (fiber, copper, radio).
+      </div>
+      <div class="memory-trick show">🧠 All People Seem To Need Data Processing (App→Phys top-down). Physical = bottom = layer 1.</div>
+    </div>
+
+    <!-- Q t5q7 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q30 + Dec 2024 <span class="q-freq high">🔥 HOT · MAC Protocols</span></div>
+      <div class="q-text">What is true about <strong>polling ("Taking Turns") MAC protocol</strong>?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q7')">a. Time divided into equal size slots</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q7')">b. Each station is assigned a fixed frequency band</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q7')">c. Access to channel in "rounds" via a circulating token</div>
+        <div class="opt" onclick="answer(this,'correct','t5q7')">d. Master node invites other nodes to transmit in turn</div>
+      </div>
+      <div class="explanation" id="exp-t5q7">
+        <strong>Answer: d — Master node invites others to transmit in turn.</strong><br>
+        <span class="hl">Polling</span>: Centralized master polls slaves one by one. <span class="trap-word">Token passing</span> (option c) = decentralized, token circulates — no master. Both are "Taking Turns" but different mechanisms.<br>
+        Option a = TDMA (Channel Partitioning). Option b = FDM/FDMA (Channel Partitioning).
+      </div>
+    </div>
+
+    <!-- Q t5q8 -->
+    <div class="quiz-block">
+      <div class="q-meta">Jan 2025 · Q30 <span class="q-freq high">🔥 HOT · MAC Classes</span> <span class="missed-badge">⚠ CSMA Trap!</span></div>
+      <div class="q-text">Which of the following correctly classifies <strong>CSMA (Carrier Sense Multiple Access)</strong> into its MAC protocol category?</div>
+      <div class="options">
+        <div class="opt" onclick="answer(this,'wrong','t5q8')">a. Channel Partitioning</div>
+        <div class="opt" onclick="answer(this,'correct','t5q8')">b. Random Access</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q8')">c. Taking Turns</div>
+        <div class="opt" onclick="answer(this,'wrong','t5q8')">d. Scheduled Access</div>
+      </div>
+      <div class="explanation" id="exp-t5q8">
+        <strong>Answer: b — Random Access.</strong><br>
+        <span class="trap-word">This is the #1 exam trap from the Jan 2025 exam!</span> CSMA/CD sounds like it partitions or controls access, but it is classified as <span class="hl">Random Access</span>.<br>
+        Full classification: <strong>Channel Partitioning</strong> = TDMA, FDM, CDMA · <strong>Random Access</strong> = ALOHA, CSMA, CSMA/CD · <strong>Taking Turns</strong> = Polling, Token Passing.
+      </div>
+      <div class="memory-trick show">🧠 CSMA = "I'll try randomly when channel is free" = Random Access. TDMA = "I own slot #3" = Partitioning. Token = "I wait for the token" = Taking Turns.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ SCORE SECTION ═══════════ -->
+<div class="score-section">
+  <div class="score-card">
+    <div style="font-size:.9rem;color:var(--muted);margin-bottom:8px">YOUR SCORE</div>
+    <div class="score-val" id="final-score">0 / 0</div>
+    <div class="score-msg"><span id="final-msg">Answer all 35 questions to see your result.</span></div>
+    <button class="btn-reset" onclick="resetAll()">🔄 Reset & Retry</button><br>
+    <a class="btn-back" href="index.html">← Back to Study Hub</a>
+  </div>
+</div>
+
+<footer>
+  Questions sourced from: Computer Networks Exam — January 13th, 2025 (UniMe) &amp; December 2024 CamScanner exam &amp; CN Cheatsheet (Kurose &amp; Ross 8th Ed).<br>
+  Built for 613Kave731 · CN Study Hub · <a href="https://613kave731.github.io/CN-Study-Hub/" style="color:var(--accent2)">Live Site</a>
+</footer>
+
+<script>
+const TOTAL = 35;
+let answered = new Set();
+let correct = 0;
+
+function answer(el, type, qid) {
+  const block = el.closest('.quiz-block');
+  if (block.dataset.answered) return;
+  block.dataset.answered = '1';
+  answered.add(qid);
+
+  block.querySelectorAll('.opt').forEach(o => {
+    o.style.pointerEvents = 'none';
+    if (o.getAttribute('onclick') && o.getAttribute('onclick').includes("'correct'"))
+      o.classList.add('correct');
+  });
+  if (type === 'wrong') { el.classList.add('wrong'); }
+  else { correct++; }
+
+  const exp = document.getElementById('exp-' + qid);
+  if (exp) exp.classList.add('show');
+  const trick = block.querySelector('.memory-trick');
+  if (trick) trick.classList.add('show');
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = (answered.size / TOTAL) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = answered.size + ' / ' + TOTAL + ' answered';
+  document.getElementById('final-score').textContent = correct + ' / ' + answered.size;
+  if (answered.size === TOTAL) {
+    const p = Math.round((correct / TOTAL) * 100);
+    let msg = p >= 90 ? '🏆 You are ready. Walk in confidently — 28+ guaranteed.' :
+              p >= 75 ? '✅ Good — review the red ones once more, then sleep.' :
+              p >= 55 ? '⚠️ Study the topic pages, then retry this blitz.' :
+                        '📖 Go through each topic page first, then come back here.';
+    document.getElementById('final-msg').textContent = msg;
+  }
+}
+
+function resetAll() {
+  answered.clear(); correct = 0;
+  document.querySelectorAll('.quiz-block').forEach(b => { delete b.dataset.answered; });
+  document.querySelectorAll('.opt').forEach(o => {
+    o.classList.remove('correct','wrong');
+    o.style.pointerEvents = '';
+  });
+  document.querySelectorAll('.explanation').forEach(e => e.classList.remove('show'));
+  document.getElementById('prog-fill').style.width = '0%';
+  document.getElementById('prog-text').textContent = '0 / ' + TOTAL + ' answered';
+  document.getElementById('final-score').textContent = '0 / ' + TOTAL;
+  document.getElementById('final-msg').textContent = 'Answer all 35 questions to see your result.';
+}
+</script>
+</body>
+</html>
